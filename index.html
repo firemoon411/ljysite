@@ -371,7 +371,8 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
     'Link': { t: null },
     'Glory': { t: null },
     'Boyhood': { t: ['감각 (Feeling)', 'ONLY ONE', 'Ride with me', '믿어줘 (Rebooting)'], lead: [0, 1] },
-    'Black Heart': { t: ['Black Heart', 'After The Rain', 'Moonlight', 'To. UNME (Present)', 'Dancing With The Devil (Live ver.)'], lead: [0], note: '曲目可能不全' },
+    'Black Heart': { t: ['Black Heart', 'After The Rain', 'Moonlight', 'To. UNME (Present)', 'Dancing With The Devil (Live ver.)', '끌어줘 (Raise Me Up) (Live ver.)'], lead: [0] },
+    'UNB Fan-Con「Let\'s Begin, UNMe」': { t: ['문득 (Suddenly)', '이상해 (Strange)'], lead: [] },
     'Phenomenal World': { t: ['Phenomenal World', 'Never too late'], lead: [0] },
     'Gallery': { t: ['궁금해 (Curious About U)', 'Mirror', 'Tell'], lead: [0] },
     '22': { t: ['Come Alive', 'Be Your Man', 'I\'m in Love with You', 'Gravity', 'My Way (feat. Reddy)', 'Circle of Love'], lead: [] },
@@ -379,7 +380,9 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
   };
   // 专辑封面（1:1）：键是专辑名，值是图片地址；没有图的显示占位方框
   const ALBUM_IMG = {
-    'Mono Scandal': 'img/mono-scandal.webp'
+    'Mono Scandal': 'img/mono-scandal.webp',
+    'Black Heart': 'img/black-heart.webp',
+    'UNB Fan-Con「Let\'s Begin, UNMe」': 'img/unb-fancon-unme.webp'
   };
   function cover(name) {
     const img = ALBUM_IMG[name];
@@ -420,14 +423,11 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
         ['2018.02.10', '《The Unit》决赛', '节目', '<b>第 1 名</b>，入选 UNB'] ] },
       { t: '节目公演曲', items: [
         ['', '节目中的公演曲目', '公演', '', '资料来源里没有列出，还在查'] ] } ] },
-    { id: 'unb', name: 'UNB 时期', range: '2018.04 – 2019.01', note: '《The Unit》男团前 9 名组成的限定团体，他是 C 位。2019 年 1 月 27 日结束活动；2026 年 6 月官方发布了重聚预告。', groups: [
+    { id: 'unb', name: 'UNB 时期', range: '2018.04 – 2019.01', note: '《The Unit》男团前 9 名组成的限定团体，他是 C 位。2019 年 1 月 27 日结束活动。', groups: [
       { t: '作品', items: [
         ['2018.04.07', 'Boyhood', '迷你专辑', '双主打《Feeling》《Only One》，出道作'],
         ['2018.06.28', 'Black Heart', '迷你专辑', '主打《Black Heart》'],
-        ['2018.08.01', 'UNB Fan-Con「Let\'s Begin, UNMe」', 'DVD', ''] ] },
-      { t: '之后', items: [
-        ['2019.01.27', '结束团体活动', '', ''],
-        ['2026.06.19', '重聚预告「REBORN · REBOOT · REUNITE」', '', '暂无新作品'] ] } ] },
+        ['2018.08.01', 'UNB Fan-Con「Let\'s Begin, UNMe」', 'DVD', ''] ] } ] },
     { id: 'solo', name: '个人作品', range: '2019 – 今', note: '2019 年在日本以个人身份发行作品，同年 12 月韩国个人出道。2025 年在新公司 Billions 发行迷你专辑《Last Dance》。', groups: [
       { t: '作品', items: [
         ['2019.04.10', 'Phenomenal World', '日本', '个人首张日本作品', '单曲还是 EP，资料说法不一'],
