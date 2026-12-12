@@ -361,7 +361,7 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
   }));
   // 专辑曲目（不含纯音乐/伴奏）。lead = 主打歌序号；note = 说明
   const TRACKS = {
-    'Mono Scandal': { t: ['끼부리지마 (Quit Playing)', '하나 (One)', '다시 내게로 와줘 (Come Back to Me)', '너 없이는 안돼 (Not Without You)'], lead: [0] },
+    'Mono Scandal': { t: ['끼부리지마 (Quit Playing)', '하나 (One)', '다시 내게로 와줘 (Come Back to Me)', '너 없이는 안돼 (Can\'t Live Without You)'], lead: [0] },
     'Always': { t: ['Smart Love', '누가 그래 (Who Said)', '놀이터 (Playground)', '삐걱삐걱 (Squeaky Squeaky)', '돌아와 줘 (Want You Back)'], lead: [2] },
     'Stalker': { t: ['Favorite Girl', 'Stalker', '눈을 감아도 (Close My Eyes)', 'Heartless', 'Take it Slow'], lead: [1] },
     'Action': { t: ['Black hole ~Intro~', 'FEEL IT', 'LOVE ON U', 'Action', 'Sweetie', 'If...', 'Brave', 'JACKPOT', 'Head Up High', 'One Call Away', 'もう一度 (Once More)', 'You are the reason ~Ending~', 'U-KISS 2015 Associate Mix'], lead: [] },
@@ -378,7 +378,9 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
     'Last Dance': { t: ['Bounce', 'Insomnia', 'Mr. Clean (feat. Reddy)', 'Why Are You Doing This to Me'], lead: [0, 3] }
   };
   // 专辑封面（1:1）：键是专辑名，值是图片地址；没有图的显示占位方框
-  const ALBUM_IMG = {};
+  const ALBUM_IMG = {
+    'Mono Scandal': 'img/mono-scandal.webp'
+  };
   function cover(name) {
     const img = ALBUM_IMG[name];
     return img ? `<div class="cov has"><img src="${img}" alt="${esc(name)} 封面"></div>`
