@@ -1,0 +1,856 @@
+<title>李濬荣追星站</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday fan site, warm but tidy
+   IDEA an index of a fan archive: name on the cover, one big row per year; a year opens as a wall calendar of 12 month cards
+   PICTURE the year rows, then the 12-month calendar grid
+   COLOUR white ground, near-black ink, one coral-red accent; night is deep ink with the same red
+   TYPE Archivo 800 for numerals and latin name + Noto Sans SC
+   LAYOUT home: name then full-width year rows. year view: big year + prev/next, months 3-up (2-up at 720, 1-up on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#141216,#f3eff2);--mute:light-dark(#6d6670,#a59fa8);--line:light-dark(#e6e1e4,#2d2830);--acc:light-dark(#e2384f,#ff5a6e);--soft:light-dark(#fdecef,#2a171c);--card:light-dark(#faf8f9,#1a171c);--rest:light-dark(#f3d3d8,#3a2a2e);--pur:light-dark(#7a2fb8,#c89bff);--purbg:light-dark(#f2e8fc,#271a36);--blu:light-dark(#1f5fbf,#7fb0ff);--blubg:light-dark(#e6efff,#14223a);--org:light-dark(#c25a00,#ffa24d);--orgbg:light-dark(#fff0e0,#33220f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:clamp(40px,7vw,96px) clamp(28px,4vw,48px);border-bottom:2px solid var(--ink)}
+.name{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px}
+h1{line-height:.9!important}
+.alt{margin-bottom:calc(-.08 * clamp(48px,9vw,112px))}
+.alt .born{line-height:1}
+h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0}
+.alt{display:flex;flex-direction:column;gap:2px}
+.ko{font-size:clamp(20px,2.6vw,30px);font-weight:700}
+.en{font:800 clamp(16px,1.8vw,20px)/1.2 Archivo,sans-serif;color:var(--acc)}
+.born{font-size:15px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+.intro{margin:20px 0 0;color:var(--mute);max-width:60ch}
+.years{list-style:none;margin:0;padding:0 0 64px}
+.years li{border-bottom:1px solid var(--line)}
+.years a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding-block:clamp(10px,1.6vw,18px);color:inherit;text-decoration:none;transition:background .15s,padding .15s}
+.yr{font:800 clamp(40px,7vw,84px)/1 Archivo,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bar{height:2px;background:var(--line);transition:background .15s}
+.go{font-size:15px;color:var(--mute);white-space:nowrap}
+.years a:hover,.years a:focus-visible{background:var(--soft);padding-left:12px;padding-right:12px;outline:none}
+.years a:hover .yr,.years a:focus-visible .yr,.years a:hover .go,.years a:focus-visible .go{color:var(--acc)}
+.years a:hover .bar,.years a:focus-visible .bar{background:var(--acc)}
+.now .yr{color:var(--acc)}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 10px;margin-left:12px;vertical-align:middle;white-space:nowrap}
+footer{padding-block:24px 40px;color:var(--mute);font-size:13px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:28px 32px}
+.work{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border:1.5px solid var(--ink);border-radius:14px;color:inherit;text-decoration:none;cursor:pointer;background:var(--bg);font:inherit;text-align:left;transition:background .15s}
+.work:hover,.work:focus-visible{background:var(--soft);outline:none}
+.wk{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:20px;font-weight:900}
+.wk span{font-size:15px;font-weight:500;color:var(--mute);white-space:nowrap}
+.work:hover .wk span{color:var(--acc)}
+.wl{font-size:14px;color:var(--mute);margin-top:6px}
+.wd8{font:800 clamp(36px,5vw,56px)/1 Archivo,sans-serif;letter-spacing:-.02em;color:var(--acc);font-variant-numeric:tabular-nums}
+.wx{font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;max-width:calc(100vw - 32px)}
+.mil{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding:24px;margin-bottom:32px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.mt{font-size:20px;font-weight:900;margin:0 0 4px}
+.ms{font-size:14px;color:var(--mute);margin:0}
+.dd{font:800 clamp(56px,8vw,96px)/1 Archivo,sans-serif;letter-spacing:-.03em;color:var(--acc);margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.clock div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center}
+.clock b{display:block;font:800 26px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:var(--mute)}
+.prog{height:10px;border-radius:99px;background:var(--rest);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc)}
+.pl{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:18px 0 0}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:0 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px 12px}
+.mm h4{margin:0 0 4px;font-size:13px;font-weight:700}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1.5px}
+.mg i{aspect-ratio:1;border-radius:2px}
+.mg .sv{background:var(--acc)}
+.mg .rs{background:var(--rest)}
+.mg .td{outline:2px solid var(--ink);outline-offset:0}
+.mg .ed{background:var(--ink)}
+.mhero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-block:clamp(24px,4vw,48px) 20px}
+.mtitle{font-size:clamp(40px,6vw,72px);font-weight:900;line-height:1;letter-spacing:-.02em;margin:0}
+.msub{color:var(--mute);margin:8px 0 0;font-size:15px}
+.eranav{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.eranav button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:500 15px "Noto Sans SC",sans-serif;cursor:pointer;white-space:nowrap}
+.eranav button:hover{background:var(--ink);color:var(--bg)}
+.era{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;padding-block:36px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.eh{align-self:start;position:sticky;top:16px}
+.enum{font:800 15px Archivo,sans-serif;color:var(--acc)}
+.ename{font-size:clamp(28px,3.4vw,40px);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin:4px 0 8px}
+.erange{font:800 20px Archivo,sans-serif;font-variant-numeric:tabular-nums;margin:0 0 10px}
+.enote{color:var(--mute);font-size:15px;margin:0}
+.estat{display:flex;gap:20px;margin-top:16px}
+.estat b{display:block;font:800 32px/1 Archivo,sans-serif;color:var(--acc)}
+.estat span{font-size:13px;color:var(--mute)}
+.grp{margin:0 0 22px}
+.grp h4{font-size:14px;color:var(--mute);font-weight:500;margin:0 0 6px}
+.rel{list-style:none;margin:0;padding:0}
+.rel>li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}
+.rd{font:500 15px Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap;padding-top:2px}
+.rt{font-size:17px;font-weight:700}
+.rk{display:inline-block;font-size:13px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 7px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.rx{font-size:14px;color:var(--mute);margin-top:2px}
+.rx b{color:var(--ink);font-weight:500}
+.unsure{display:inline-block;font-size:13px;color:var(--acc);border:1px dashed var(--acc);border-radius:6px;padding:0 6px;margin-left:6px;max-width:100%}
+.rel>li.albrow{grid-template-columns:max-content 112px minmax(0,1fr)}
+.cov{width:112px;aspect-ratio:1/1;border-radius:8px;background:repeating-linear-gradient(135deg,var(--soft) 0 10px,var(--bg) 10px 20px);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center;align-self:start}
+.cov b{font-size:14px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.cov span{font-size:13px;color:var(--mute)}
+.cov.has{padding:0;border:0;overflow:hidden}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.tl{margin:8px 0 2px;padding-left:1.6em;columns:2 220px;column-gap:28px;font-size:14px;line-height:1.7}
+.tl li{break-inside:avoid;padding-left:2px;overflow-wrap:anywhere}
+.tl li::marker{color:var(--mute);font-family:Archivo,sans-serif;font-size:13px}
+.tl .lead{font-weight:700}
+.tl em{font-style:normal;font-size:12px;color:#fff;background:var(--acc);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tl-miss{font-size:13px;color:var(--mute);margin-top:6px}
+.src{font-size:13px;color:var(--mute);padding-block:20px 48px}
+.src a{color:inherit}
+.fstat{display:flex;gap:28px}
+.fstat b{display:block;font:800 40px/1 Archivo,sans-serif;color:var(--acc)}
+.fstat span{font-size:13px;color:var(--mute)}
+.ftabs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.ftabs button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:500 15px "Noto Sans SC",sans-serif;cursor:pointer}
+.ftabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fyear{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,10fr);gap:24px;padding-block:24px;border-bottom:1px solid var(--line)}
+.fy{font:800 clamp(32px,4vw,48px)/1 Archivo,sans-serif;letter-spacing:-.02em;align-self:start;position:sticky;top:16px}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fi{display:grid;grid-template-columns:max-content 120px minmax(0,1fr);gap:4px 20px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.fi.film{border-left:4px solid var(--ink)}
+.fi.tv{border-left:4px solid var(--acc)}
+.fd{font:500 15px Archivo,sans-serif;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:3px}
+.ft{font-size:19px;font-weight:900;line-height:1.3}
+.ft small{font-size:14px;font-weight:500;color:var(--mute);margin-left:8px}
+.fm{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin-top:6px}
+.fm b{color:var(--ink);font-weight:700}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:3px;white-space:nowrap}
+.b-lead{background:var(--acc);color:#fff}
+.b-sup{background:var(--soft);color:var(--acc)}
+.b-cam{border:1px solid var(--line);color:var(--mute)}
+.pic{width:120px;aspect-ratio:1/1;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic.ph{background:var(--soft);color:var(--acc)}
+.film .pic.ph{background:color-mix(in srgb,var(--ink) 8%,var(--bg));color:var(--ink)}
+.pic.has{padding:0}
+.ph b{font-size:22px;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+.ph span{font-size:13px;color:var(--mute)}
+.fn,.fr{word-break:keep-all}
+.fn{font-size:15px;margin-top:2px}
+.sep{font-style:normal;color:var(--line);margin:0 4px}
+.fr{font-size:15px;margin-top:6px}
+.fr .frl{color:var(--mute);margin-right:8px}
+.fnote{font-size:14px;margin-top:6px}
+/* year view */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:20px;border-bottom:2px solid var(--ink)}
+.back{color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+.back b{font-weight:900}
+.back:hover{color:var(--acc)}
+.yhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-block:clamp(24px,4vw,48px) 20px}
+.ybig{font:800 clamp(64px,11vw,140px)/.9 Archivo,sans-serif;letter-spacing:-.03em;margin:0}
+.ynav{display:flex;gap:8px}
+.ynav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font:500 15px "Noto Sans SC",sans-serif;white-space:nowrap}
+.ynav a:hover{background:var(--ink);color:var(--bg)}
+.ynav a[aria-disabled=true]{opacity:.3;pointer-events:none}
+.ybot{justify-content:space-between;margin:8px 0}
+.ybot a[aria-disabled=true]{visibility:hidden}
+.ybot b{font:800 17px "Archivo",sans-serif;margin:0 4px}
+.months{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:64px}
+.month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px}
+.mh{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.month.golink{cursor:pointer;transition:border-color .15s}.month.golink:hover{border-color:var(--ink)}
+.month .d{cursor:pointer}.month .d:hover{border-color:var(--ink)}
+.mgo{margin-left:auto;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;padding:6px 0}
+.month.golink:hover .mgo{color:var(--ink)}
+.ybm{color:var(--mute)}
+.month.solo .d{height:110px;cursor:pointer}.month.solo .d:hover{border-color:var(--ink)}
+a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
+.ywk{font-size:.28em;color:var(--mute);margin-left:.4em;letter-spacing:0}
+.dl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0}.dl .ml-i{padding:14px 0;border-top:1px solid var(--line);font-size:17px}
+.mlist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mlh{margin:0 0 6px;font-size:20px}.ml{list-style:none;margin:0;padding:0}.ml ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ml-day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ml-d b{display:block;font:800 26px/1 "Archivo",sans-serif}.ml-d span{font-size:13px;color:var(--mute)}
+.ml-i{display:flex;gap:10px;align-items:baseline;line-height:1.55}
+.ml-t{flex:none;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.ml-i a{color:var(--ink);font-size:14px;white-space:nowrap}.ml-i .unsure{display:block;font-size:13px;color:var(--mute)}
+.anv .ml-t,.pst .ml-t{background:var(--soft);color:var(--acc)}.prm .ml-t{background:var(--orgbg);color:var(--org)}
+.abm .ml-t{background:var(--blubg);color:var(--blu)}.evt .ml-t{background:var(--purbg);color:var(--pur)}
+.evt.xx div{text-decoration:line-through;color:var(--mute)}.ml-empty{color:var(--mute);margin:8px 0 0}
+@media(max-width:600px){.ml-day{grid-template-columns:44px minmax(0,1fr);gap:10px}.ml-i{flex-direction:column;gap:2px}.ml-d b{font-size:22px}.mlist{padding:16px}}
+.mn{font:800 34px/1 Archivo,sans-serif;letter-spacing:-.02em}
+.mc{font-size:15px;font-weight:700}
+.cur .mn,.cur .mc{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-variant-numeric:tabular-nums}
+.wd{font-size:13px;color:var(--mute);padding-bottom:4px}
+.wd.we{color:var(--acc)}
+.wd{font-size:14px;padding-bottom:8px}
+.grid{gap:4px}
+.d{font-size:16px;height:72px;padding:8px 10px;text-align:left;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.d.we{color:var(--mute)}
+.dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:8px}
+.d.major{border:2px solid var(--acc)}
+.d.haspost{cursor:pointer}.d.haspost:hover{border-color:var(--acc)}.d.haspost:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pdlg{border:0;padding:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 64px)}
+.pdlg::backdrop{background:rgba(0,0,0,.45)}
+.pdin{padding:20px}.pdtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.pdtop h3{margin:0;font-size:18px}.pdx{min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
+.pc{border-top:1px solid var(--line);padding:14px 0}.pc p{margin:8px 0 10px;line-height:1.6}
+.pplat{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--acc);font-size:13px;font-weight:700}
+.plinks{display:flex;flex-wrap:wrap;gap:8px}.plinks a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
+.plinks a:hover{background:var(--ink);color:var(--bg)}
+.lbl{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d.major .dot{display:inline-block;vertical-align:middle;margin:0 6px 0 0}
+.d.today .lbl{color:#fff}
+.d.today .dot{background:#fff}
+.d.anniv{background:var(--soft);border-color:var(--soft);color:var(--ink)}
+.ring{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 4px;border:2px solid var(--acc);border-radius:50%;color:var(--acc);font-weight:800;margin:-4px 0 0 -4px}
+.alb .as{display:none}
+.alb{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--acc);line-height:1.2;word-break:keep-all}
+.plb .ps{display:none}
+.d.alb-d{background:var(--blubg);border-color:var(--blubg)}
+.blb{margin-top:4px;font-size:13px;font-weight:700;color:var(--blu);line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.blb .ps{display:none}
+.d.ev-d{background:var(--purbg);border-color:var(--purbg)}
+.d.ev-x .elb{text-decoration:line-through}
+.elb{margin-top:4px;font-size:13px;font-weight:700;color:var(--pur);line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.elb .ps{display:none}
+.d.prem{background:var(--orgbg);border-color:var(--orgbg)}
+.plb{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--org);line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.d.today{background:var(--acc);color:#fff;font-weight:700}
+@media(max-width:860px){.mil{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.era{grid-template-columns:minmax(0,1fr);gap:16px}.eh{position:static}}
+@media(max-width:600px){.rel>li.albrow{grid-template-columns:80px minmax(0,1fr);gap:4px 14px}.albrow .cov{width:80px;grid-column:1;grid-row:1/span 2}.albrow .rd{grid-column:2}.albrow>div:last-child{grid-column:2}.cov b{font-size:13px}.plb{font-size:13px}.plb .pf{display:none}.plb .ps{display:inline}.blb .pf{display:none}.blb .ps{display:inline}.elb .pf{display:none}.elb .ps{display:inline}.ring{min-width:24px;height:24px;margin:0;font-size:13px}.alb{font-size:13px;margin-top:2px}.alb .af{display:none}.alb .as{display:inline}.tl{columns:auto!important}.fi{grid-template-columns:88px minmax(0,1fr);gap:4px 14px}.fi .pic{width:88px;grid-column:1;grid-row:1/span 2;align-self:start}.fi .fd{grid-column:2}.ph b{font-size:17px}.fyear{grid-template-columns:minmax(0,1fr);gap:8px}.fy{position:static}.fi{padding:14px}.fi>div:last-child{grid-column:2}.mil{padding:16px}.mini{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.works{grid-template-columns:minmax(0,1fr)}.dot{width:8px;height:8px;margin-top:4px}.lbl{margin-top:2px;overflow:visible;white-space:normal;font-size:13px;line-height:1.2}.d.major .dot{display:block;margin:4px 0 2px}.bar{display:none}.years a{grid-template-columns:minmax(0,1fr) auto}.tag{margin-left:8px}.month{padding:14px 10px 10px}.grid{gap:2px}.d{height:auto;min-height:48px;padding:4px 3px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.years a,.bar{transition:none}}
+</style>
+
+<div id="home">
+  <header>
+    <div class="wrap">
+      <div class="name">
+        <h1>李濬荣</h1>
+        <div class="alt"><span class="ko">이준영</span><span class="en">LEE JUN-YOUNG</span><span class="born">1997.01.22 出生</span></div>
+      </div>
+      
+    </div>
+  </header>
+  <section class="wrap works" aria-label="作品">
+    <button class="work" data-w="音乐作品">
+      <span class="wk">音乐作品<span>查看 →</span></span>
+      <span class="wl">出道日期</span>
+      <span class="wd8">2014.06.02</span>
+      <span class="wx">以 U-KISS 成员 Jun 出道，专辑《Mono Scandal》，主打歌《Quit Playing》</span>
+    </button>
+    <button class="work" data-w="影视作品">
+      <span class="wk">影视作品<span>查看 →</span></span>
+      <span class="wl">电视剧出道日期</span>
+      <span class="wd8">2017.10.11</span>
+      <span class="wx">tvN 电视剧《付岩洞复仇者们》首播，饰演高三学生李秀谦</span>
+    </button>
+  </section>
+  <section class="wrap" aria-label="退伍倒计时">
+    <div class="mil">
+      <div>
+        <h2 class="mt">退伍倒计时</h2>
+        <p class="ms">2026 年 7 月 21 日以陆军现役入伍</p>
+        <div class="dd" id="dd">D-0</div>
+        <div class="clock">
+          <div><b id="cd">0</b><span>天</span></div>
+          <div><b id="ch">0</b><span>时</span></div>
+          <div><b id="cm">0</b><span>分</span></div>
+          <div><b id="cs">0</b><span>秒</span></div>
+        </div>
+        <div class="prog"><i id="pbar"></i></div>
+        <div class="pl"><span id="pserved"></span><span id="pleft"></span></div>
+        <dl class="facts">
+          <dt>入伍</dt><dd>2026.07.21</dd>
+          <dt>预计退伍</dt><dd>2028.01.20</dd>
+          <dt>所属</dt><dd>陆军第 35 步兵师军乐队（3355）</dd>
+          <dt>当前军衔</dt><dd id="rank"></dd>
+        </dl>
+      </div>
+      <div>
+        <div class="legend"><span><i style="background:var(--acc)"></i>已服役</span><span><i style="background:var(--rest)"></i>还剩</span><span><i style="background:var(--ink)"></i>退伍日</span><span><i style="outline:2px solid var(--ink)"></i>今天</span></div>
+        <div class="mini" id="mini"></div>
+      </div>
+    </div>
+  </section>
+  <main class="wrap"><ol class="years" id="years"></ol></main>
+</div>
+
+<div id="music" hidden>
+  <div class="wrap">
+    <div class="top"><a class="back" href="#">← <b>李濬荣</b> 首页</a></div>
+    <div class="mhero">
+      <div>
+        <h2 class="mtitle">音乐作品</h2>
+        <p class="msub">2014.06.02 以 U-KISS 成员 Jun 出道，按时期整理</p>
+      </div>
+    </div>
+    <nav class="eranav" id="eranav"></nav>
+    <div id="eras"></div>
+    <p class="src">资料来源：英文维基百科 <a href="https://en.wikipedia.org/wiki/Lee_Jun-young_(entertainer)">李濬荣</a>、<a href="https://en.wikipedia.org/wiki/U-KISS_discography">U-KISS 作品列表</a>、<a href="https://en.wikipedia.org/wiki/UNB_(group)">UNB</a>；专辑曲目来自 <a href="https://www.generasia.com/wiki/Mono_Scandal">generasia</a>、<a href="https://wikiwand.com/simple/Boyhood_(EP)">维基（简明英语版）</a>、<a href="https://www.allkpop.com/article/2018/06/unb-unveil-the-tracklist-for-their-2nd-mini-album-black-heart">allkpop</a>，不列纯音乐；音乐剧资料来自 <a href="https://www.allkpop.com/article/2014/12/u-kiss-kevin-and-jun-cast-in-on-air-night-flight-musical">allkpop</a>、<a href="https://www.soompi.com/article/745707wpp/block-bs-u-kwon-and-jaehyo-cast-in-musical-alongside-u-kiss-jun-and-soohyun">Soompi</a>、<a href="https://www.khan.co.kr/article/201907041106011">京乡新闻</a>、<a href="https://www.themusical.co.kr/Musical/Detail?num=2911">The Musical</a>、<a href="https://www.sportsseoul.com/news/read/889732">体育首尔</a>。标「待核实」的条目资料不全或来源说法不一。</p>
+  </div>
+</div>
+
+<div id="drama" hidden>
+  <div class="wrap">
+    <div class="top"><a class="back" href="#">← <b>李濬荣</b> 首页</a></div>
+    <div class="mhero">
+      <div>
+        <h2 class="mtitle">影视作品</h2>
+        <p class="msub">2017.10.11 以 tvN《付岩洞复仇者们》电视剧出道，按时间顺序整理</p>
+      </div>
+      <div class="fstat" id="fstat"></div>
+    </div>
+    <nav class="ftabs" id="ftabs">
+      <button data-f="all" aria-pressed="true">全部</button>
+      <button data-f="tv" aria-pressed="false">电视剧</button>
+      <button data-f="film" aria-pressed="false">电影</button>
+    </nav>
+    <div id="flist"></div>
+    <p class="src">资料来源：英文维基百科 <a href="https://en.wikipedia.org/wiki/Lee_Jun-young_(entertainer)">李濬荣</a> 作品表；电视剧写首集播出日期，电影写首映日期，均来自各作品的英文维基页面。剧名和角色名按「英文 / 中文 / 韩文」排列，中文和部分韩文名称按常见译法整理。标「待核实」的条目资料不全。</p>
+  </div>
+</div>
+
+<div id="year" hidden>
+  <div class="wrap">
+    <div class="top"><a class="back" id="yback" href="#">← <b>李濬荣</b> 首页</a></div>
+    <div class="yhead">
+      <h2 class="ybig" id="ybig"></h2>
+      <nav class="ynav"><a id="prev" href="#">← 上一年</a><a id="next" href="#">下一年 →</a></nav>
+    </div>
+    <div class="months" id="months"></div>
+    <nav class="ynav ybot"><a id="prev2" href="#">← 上一年 <b id="py"></b></a><a id="next2" href="#"><b id="ny"></b> 下一年 →</a></nav>
+  </div>
+</div>
+
+<dialog class="pdlg" id="pdlg" aria-labelledby="pdh"><div class="pdin"><div class="pdtop"><h3 id="pdh"></h3><button class="pdx" id="pdx" aria-label="关闭">×</button></div><div id="pdbody"></div></div></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<footer class="wrap">非官方粉丝站 · 日历里的行程、动态、视频还在设计中</footer>
+
+<script>
+{
+  const FIRST = 2014, LAST = 2026;
+  const now = new Date();
+  const thisYear = now.getFullYear();
+  const years = [];
+  for (let y = FIRST; y <= LAST; y++) years.push(y);
+  document.getElementById('years').innerHTML = years.map(y =>
+    `<li class="${y === thisYear ? 'now' : ''}"><a href="#y${y}">
+      <span class="yr">${y}${y === thisYear ? '<span class="tag">今年</span>' : ''}</span>
+      <span class="bar"></span>
+      <span class="go">查看 →</span>
+    </a></li>`).join('');
+
+  // 示例数据：normal = 一般更新（只显示红点），major = 重要事件（红点 + 红色边框 + 标注）
+  const UPDATES = {
+  };
+  const toast = document.getElementById('toast');
+  let tt;
+  document.querySelectorAll('.work').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.w === '音乐作品') { location.hash = '#music'; return; }
+    if (b.dataset.w === '影视作品') { location.hash = '#drama'; return; }
+    toast.textContent = b.dataset.w + '的详细内容之后再设计';
+    toast.hidden = false;
+    clearTimeout(tt);
+    tt = setTimeout(() => { toast.hidden = true; }, 2200);
+  }));
+  // 专辑曲目（不含纯音乐/伴奏）。lead = 主打歌序号；note = 说明
+  const TRACKS = {
+    'Mono Scandal': { t: ['끼부리지마 (Quit Playing)', '하나 (One)', '다시 내게로 와줘 (Come Back to Me)', '너 없이는 안돼 (Not Without You)'], lead: [0] },
+    'Always': { t: ['Smart Love', '누가 그래 (Who Said)', '놀이터 (Playground)', '삐걱삐걱 (Squeaky Squeaky)', '돌아와 줘 (Want You Back)'], lead: [2] },
+    'Stalker': { t: ['Favorite Girl', 'Stalker', '눈을 감아도 (Close My Eyes)', 'Heartless', 'Take it Slow'], lead: [1] },
+    'Action': { t: ['Black hole ~Intro~', 'FEEL IT', 'LOVE ON U', 'Action', 'Sweetie', 'If...', 'Brave', 'JACKPOT', 'Head Up High', 'One Call Away', 'もう一度 (Once More)', 'You are the reason ~Ending~', 'U-KISS 2015 Associate Mix'], lead: [] },
+    'The Christmas Album': { t: ['Two of us', 'A Shared Dream (Christmas ver.)', '0330 (Christmas ver.)', 'Thousand Miles Away (Christmas ver.)', 'Distance… (Christmas ver.)', 'Shape of your heart (Christmas ver.)', 'Sweetie (Christmas ver.)', 'Last Christmas'], lead: [] },
+    'One Shot One Kill': { t: ['Opening ~in mono~', 'CRY BABY', 'One Shot One Kill', 'Rock Me', 'Super Special Lady', 'Kissing to feel', 'Interlude ~plug in-plug out~', 'DON\'T BREAK US DOWN', 'HEART STRINGS ~言えないコトバ~', '君だけを (ALBUM ver.)', 'Shining Stars', 'Illusion', 'Stay Gold', 'Ending ~in stereo~'], lead: [] },
+    'U-KISS Solo & Unit ALBUM': { t: null },
+    'Link': { t: null },
+    'Glory': { t: null },
+    'Boyhood': { t: ['감각 (Feeling)', 'ONLY ONE', 'Ride with me', '믿어줘 (Rebooting)'], lead: [0, 1] },
+    'Black Heart': { t: ['Black Heart', 'After The Rain', 'Moonlight', 'To. UNME (Present)', 'Dancing With The Devil (Live ver.)'], lead: [0], note: '曲目可能不全' },
+    'Phenomenal World': { t: ['Phenomenal World', 'Never too late'], lead: [0] },
+    'Gallery': { t: ['궁금해 (Curious About U)', 'Mirror', 'Tell'], lead: [0] },
+    '22': { t: ['Come Alive', 'Be Your Man', 'I\'m in Love with You', 'Gravity', 'My Way (feat. Reddy)', 'Circle of Love'], lead: [] },
+    'Last Dance': { t: ['Bounce', 'Insomnia', 'Mr. Clean (feat. Reddy)', 'Why Are You Doing This to Me'], lead: [0, 3] }
+  };
+  // 专辑封面（1:1）：键是专辑名，值是图片地址；没有图的显示占位方框
+  const ALBUM_IMG = {};
+  function cover(name) {
+    const img = ALBUM_IMG[name];
+    return img ? `<div class="cov has"><img src="${img}" alt="${esc(name)} 封面"></div>`
+      : `<div class="cov" role="img" aria-label="封面待补"><b>${esc(name)}</b><span>封面待补</span></div>`;
+  }
+  function trackList(r) {
+    const k = TRACKS[r[1]];
+    if (!k) return '';
+    if (!k.t) return '<div class="tl-miss">曲目未查到</div>';
+    return `<ol class="tl">${k.t.map((t, i) => `<li${k.lead.includes(i) ? ' class="lead"' : ''}>${esc(t)}${k.lead.includes(i) ? ' <em>主打</em>' : ''}</li>`).join('')}</ol>${k.note ? `<span class="unsure">待核实：${k.note}</span>` : ''}`;
+  }
+  // 音乐作品数据。u: 待核实说明
+  const ERAS = [
+    { id: 'ukiss', name: 'U-KISS 时期', range: '2014.06 – 2021', note: '2014 年 5 月作为新成员加入 U-KISS，6 月 2 日随《Mono Scandal》出道，是团内忙内。2021 年与经纪公司 NH Media 合约结束。', ru: '离队月份说法不一', groups: [
+      { t: '专辑', items: [
+        ['2014.06.02', 'Mono Scandal', '韩国 · 迷你专辑', '主打《Quit Playing》，出道作'],
+        ['2015.01.23', 'Always', '韩国 · 迷你专辑', '主打《놀이터 (Playground)》'],
+        ['2015.03.18', 'Action', '日本 · 正规专辑', ''],
+        ['2015.12.23', 'The Christmas Album', '日本 · 迷你专辑', ''],
+        ['2016.03.23', 'One Shot One Kill', '日本 · 正规专辑', ''],
+        ['2016.06.07', 'Stalker', '韩国 · 迷你专辑', '主打《Stalker》，他在 U-KISS 的最后一次韩国回归'],
+        ['2017.03.15', 'U-KISS Solo & Unit ALBUM', '日本 · 专辑', ''],
+        ['2018.03.21', 'Link', '日本 · 正规专辑', ''],
+        ['2018.12.19', 'Glory', '日本 · 正规专辑', ''] ] },
+      { t: '日本单曲', items: [
+        ['2014.02.19', 'Break Up', '单曲', ''],
+        ['2014.07.16', 'Love On U', '单曲', ''],
+        ['2014.12.17', 'Sweetie', '单曲', ''],
+        ['2015.09.09', 'Stay Gold', '单曲', ''],
+        ['2016.02.24', 'Kissing to feel', '单曲', ''],
+        ['2016.11.16', 'PaNiC!', '单曲', ''],
+        ['2017.10.11', 'Fly', '单曲', ''],
+        ['2018.10.10', 'Scandal', '单曲', ''] ] } ] },
+    { id: 'unit', name: 'The Unit 时期', range: '2017.10 – 2018.02', note: '参加 KBS 偶像重启选秀节目《The Unit》，海选曲是 Supreme Team 的《Dang Dang Dang》。最终排名第 1，以 C 位出道 UNB。', stats: [['1', '最终排名'], ['9', '出道人数']], groups: [
+      { t: '节目', items: [
+        ['2017.10.28', '《The Unit》首播', '节目', '海选曲《Dang Dang Dang》'],
+        ['2018.02.10', '《The Unit》决赛', '节目', '<b>第 1 名</b>，入选 UNB'] ] },
+      { t: '节目公演曲', items: [
+        ['', '节目中的公演曲目', '公演', '', '资料来源里没有列出，还在查'] ] } ] },
+    { id: 'unb', name: 'UNB 时期', range: '2018.04 – 2019.01', note: '《The Unit》男团前 9 名组成的限定团体，他是 C 位。2019 年 1 月 27 日结束活动；2026 年 6 月官方发布了重聚预告。', groups: [
+      { t: '作品', items: [
+        ['2018.04.07', 'Boyhood', '迷你专辑', '双主打《Feeling》《Only One》，出道作'],
+        ['2018.06.28', 'Black Heart', '迷你专辑', '主打《Black Heart》'],
+        ['2018.08.01', 'UNB Fan-Con「Let\'s Begin, UNMe」', 'DVD', ''] ] },
+      { t: '之后', items: [
+        ['2019.01.27', '结束团体活动', '', ''],
+        ['2026.06.19', '重聚预告「REBORN · REBOOT · REUNITE」', '', '暂无新作品'] ] } ] },
+    { id: 'solo', name: '个人作品', range: '2019 – 今', note: '2019 年在日本以个人身份发行作品，同年 12 月韩国个人出道。2025 年在新公司 Billions 发行迷你专辑《Last Dance》。', groups: [
+      { t: '作品', items: [
+        ['2019.04.10', 'Phenomenal World', '日本', '个人首张日本作品', '单曲还是 EP，资料说法不一'],
+        ['2019.10.30', 'My Way (feat. Reddy)', '数字单曲', '亲自作词，韩语版和日语版'],
+        ['2019.11.28', 'TELL', '先行曲', '韩国个人出道预热'],
+        ['2019.12.05', 'Gallery', '单曲专辑', '主打《궁금해 (Curious About U)》，<b>韩国个人出道</b>'],
+        ['2020.01.22', '22', '日本迷你专辑', '收录《Come Alive》《Be Your Man》等 6 首'],
+        ['2020.10.07', 'Amen', '数字单曲', ''],
+        ['2025.09.22', 'Last Dance', '迷你专辑', '双主打《Bounce》《Why Are You Doing This to Me》'] ] } ] },
+    { id: 'ost', name: '电视剧 OST', range: '2018 – 2025', note: '为电视剧演唱的原声歌曲。在《Imitation》和《成为你的夜晚》中，他饰演偶像乐队成员，以剧中乐队 SHAX 和 LUNA 的名义演唱了多首歌曲。', stats: [['16', '首歌曲']], groups: [
+      { t: '《离别已别离》· MBC · 2018', items: [
+        ['2018.07.07', '너라서 (Because It\'s You)', 'OST', 'OST Part.3'] ] },
+      { t: '《Good Casting》· SBS · 2020', items: [
+        ['2020', '사랑하자 (Let\'s Make Love)', 'OST', '与 LABOUM 素妍合唱，OST Part.3', '具体日期未查到'] ] },
+      { t: '《请不要和那个男人见面》· MBC every1 · 2020', items: [
+        ['2020', '지쳐있을 너에게 (To You Who Will Be Tired)', 'OST', 'OST Part.3', '具体日期未查到'] ] },
+      { t: '《Imitation》· KBS2 · 2021 · 剧中团体 SHAX', items: [
+        ['2021.05.07', 'MALO', 'SHAX', '剧中团体 SHAX 的出道曲，他负责 Rap'],
+        ['2021.06.18', 'AMEN', 'SHAX', ''],
+        ['2021.07.24', '별자리 (Your Sign) (SHAX Ver.)', 'SHAX', '收录在《Imitation》OST 全辑'],
+        ['2021.07.23', '별자리 (Your Sign)', '合唱', 'SHAX 与剧中团体 Tea Party、Sparkling、LA LIMA 合唱'],
+        ['2021.07.10', '나의 옛날 이야기 (My Old Story)', '合唱', '以剧中角色权律身份与朴智妍（T-ARA）合唱'] ] },
+      { t: '《成为你的夜晚》（Let Me Be Your Knight）· SBS · 2021–2022 · 剧中乐队 LUNA', items: [
+        ['2021.11.08', 'Beautiful Breakup', 'LUNA', 'LUNA 的第一首歌'],
+        ['2021.11.29', 'Love Paranoia', 'LUNA', '第 4 集插曲'],
+        ['2021', '너의 밤이 되어줄게 (Let Me Be Your Knight)', 'LUNA', '和剧名同名的歌曲', '具体日期未查到'],
+        ['2022', 'Rock & Roll Tonight', 'LUNA', '', '具体日期未查到'],
+        ['2022', 'Midnight Fantasy', 'LUNA', '', '具体日期未查到'],
+        ['2022', 'Love One Day', '个人', '他一个人演唱', '具体日期未查到'] ] },
+      { t: '《以一当百执事》· MBC · 2022', items: [
+        ['2022.12.22', '다시 오늘 (A Fine Day)', 'OST', 'OST Part.6'] ] },
+      { t: '《Melo Movie》· Netflix · 2025', items: [
+        ['2025.02.14', 'Under Sunset', 'OST', '英文歌'] ] } ] },
+    { id: 'collab', name: '其他合作作品', range: '2017 – 2025', note: '和其他歌手的合唱、客串献声，以及综艺节目中的演唱。', groups: [
+      { t: '合作与客串', items: [
+        ['2017', 'Love Me', '客串', '李海莉 feat. Jun'],
+        ['2017', 'Abstract', '客串', 'Solidemo feat. Jun'],
+        ['2017', 'Winter Wonderland', '合作', '与 Kyrielle、李圭仁、崔炳模'],
+        ['2018', 'Don\'t Know Why', '合作', '与宫胁诗音、AK'],
+        ['2018', '《蒙面歌王》「指南针」', '综艺', '演唱《橡皮擦》等'],
+        ['2019', 'My Love To You', '合作', '与 Kei，《Chart Show Again》'] ] } ] },
+    { id: 'musical', name: '音乐剧', range: '2015 – 2020', note: '2015 年在日本东京登上音乐剧舞台，参演两部韩日合作音乐剧。2019 年参演韩国原创音乐剧《SWAG AGE：呐喊，朝鲜！》首演，饰演男主角洪团（단），2020 年安可公演继续出演同一角色。', stats: [['3', '部音乐剧'], ['4', '轮演出']], groups: [
+      { t: '日本', items: [
+        ['2015.02.05', 'ON AIR ~夜間飛行~', '韩日合作', '<b>音乐剧出道作</b>，演出至 2015.02.12，东京六本木 Zepp Blue Theater；饰 Ta-yin；同台：U-KISS Kevin、TEEN TOP 天地'],
+        ['2015.06.26', 'Run To You', '韩日合作', '东京六本木 Zepp Blue Theater 首演，使用 DJ DOC 的歌曲；同台：U-KISS 秀贤、Block B 在孝和 U-Kwon', '角色名和结束日期未查到'] ] },
+      { t: '韩国', items: [
+        ['2019.06.18', '스웨그에이지: 외쳐, 조선!（SWAG AGE：呐喊，朝鲜！）', '首演', '演出至 2019.08.25，首尔斗山艺术中心莲岗厅；饰男主角 <b>洪团（단）</b>，第一次出演韩国音乐剧'],
+        ['2020.02.14', '스웨그에이지: 외쳐, 조선!（SWAG AGE：呐喊，朝鲜！）', '安可公演', '演出至 2020.05.24，首尔弘益大学大学路艺术中心大剧场；继续饰 <b>洪团（단）</b>，与李辉钟、梁熙俊三人轮演'] ] } ] },
+    { id: 'mv', name: 'MV 主演', range: '2018 – 2025', note: '以演员身份出演其他歌手的音乐录影带，不参与演唱。', groups: [
+      { t: 'MV', items: [
+        ['2018', '하루도 그대를 사랑하지 않은 적이 없었다', 'MV', '任昌丁《从没有一天不爱你》，与李艺贤共同出演', '具体日期未查到'],
+        ['2018', '불을 켜 (Turn It On)', 'MV', 'LABOUM 的歌', '具体日期未查到'],
+        ['2025.07.15', 'Rainbow Light', 'MV', '林瑟雍（2AM）的歌。他是 MV 唯一主角，没有台词，演一个独自准备派对、等不到客人后在空荡街头独舞的人'] ] } ] }
+  ];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const count = e => e.groups.reduce((n, g) => n + g.items.filter(i => i[0]).length, 0);
+  document.getElementById('eranav').innerHTML = ERAS.map(e => `<button data-to="${e.id}">${e.name}</button>`).join('');
+  document.getElementById('eras').innerHTML = ERAS.map((e, i) => `<section class="era" id="era-${e.id}">
+    <div class="eh">
+      <div class="enum">${String(i + 1).padStart(2, '0')}</div>
+      <h3 class="ename">${e.name}</h3>
+      <p class="erange">${e.range}${e.ru ? `<span class="unsure">${e.ru}</span>` : ''}</p>
+      <p class="enote">${e.note}</p>
+      <div class="estat">${(e.stats || [[count(e), '条记录']]).map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+    </div>
+    <div>${e.groups.map(g => `<div class="grp"><h4>${g.t}</h4><ul class="rel">${g.items.map(r => `<li${TRACKS[r[1]] ? ' class="albrow"' : ''}>
+      <span class="rd">${r[0] || '—'}</span>${TRACKS[r[1]] ? cover(r[1]) : ''}
+      <div><span class="rt">${esc(r[1])}</span>${r[2] ? `<span class="rk">${r[2]}</span>` : ''}${r[4] ? `<span class="unsure">待核实：${r[4]}</span>` : ''}${r[3] ? `<div class="rx">${r[3]}</div>` : ''}${trackList(r)}</div>
+    </li>`).join('')}</ul></div>`).join('')}</div>
+  </section>`).join('');
+  document.getElementById('eranav').addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-to]');
+    if (b) document.getElementById('era-' + b.dataset.to).scrollIntoView({behavior: 'smooth'});
+  });
+  // 影视作品数据：[日期, 类型, 英文名, 中文名, 韩文名, 集数, 平台, [角色英, 角色中, 角色韩], 角色类型, 备注, 待核实]
+  const FILMO = [
+    ['2017', 'film', 'More Painful than Sadness', '比悲伤更痛', '슬픔보다 아픈', '', '独立电影', ['Lee Yun-ho', '李允浩', '이윤호'], '', '至今未公开上映，没有首映日期'],
+    ['2017.10.11', 'tv', 'Avengers Social Club', '付岩洞复仇者们', '부암동 복수자들', 12, 'tvN', ['Lee Soo-gyum', '李秀谦', '이수겸'], 'lead', '<b>电视剧出道作</b>'],
+    ['2018.05.26', 'tv', 'Goodbye to Goodbye', '离别已别离', '이별이 떠났다', 40, 'MBC', ['Han Min-soo', '韩敏秀', '한민수'], 'lead', '获 MBC 演技大赏<b>最佳新人奖</b>'],
+    ['2019.07.17', 'tv', 'Class of Lies', '临时制先生', '미스터 기간제', 16, 'OCN', ['Yoo Beom-jin', '柳范真', '유범진'], 'lead', ''],
+    ['2020.04.27', 'tv', 'Good Casting', 'Good Casting', '굿캐스팅', 16, 'SBS', ['Kang Woo-won', '姜宇元', '강우원'], 'lead', ''],
+    ['2020.06.19', 'tv', 'Backstreet Rookie', '便利店新星', '편의점 샛별이', 16, 'SBS', ['Customer', '高中生', '손님'], 'cameo', '特别出演第 2 集'],
+    ['2020.11.10', 'tv', 'Please Don\'t Meet the Man', '拜托不要见那个男人', '제발 그 남자 만나지 마요', 10, 'MBC Every 1', ['Jung Kook-hee', '郑国锡', '정국희'], 'lead', ''],
+    ['2021.05.07', 'tv', 'Imitation', 'Imitation', '이미테이션', 12, 'KBS2', ['Kwon Ryok', '权力', '권력'], 'lead', '剧中乐队 SHAX 成员'],
+    ['2021.08.27', 'tv', 'D.P.', 'D.P：逃兵追缉令', '디피', 6, 'Netflix', ['Jung Hyun-min', '郑玄敏', '정현민'], 'cameo', '特别出演第 3 集'],
+    ['2021.11.07', 'tv', 'Let Me Be Your Knight', '成为你的夜晚', '너의 밤이 되어줄게', 12, 'SBS', ['Yoon Tae-in', '尹泰仁', '윤태인'], 'lead', '剧中乐队 LUNA 成员'],
+    ['2022.02.11', 'film', 'Love and Leashes', '解禁男女', '모럴센스', '', '电影', ['Jung Ji-hoo', '郑智厚', '정지후'], 'lead', 'Netflix 上线'],
+    ['2022.10.19', 'tv', 'May I Help You', '以一当百执事', '일당백집사', 16, 'MBC', ['Kim Tae-hee', '金泰希', '김태희'], 'lead', ''],
+    ['2023.08.18', 'tv', 'Mask Girl', '假面女郎', '마스크걸', 7, 'Netflix', ['Choi Bu-yong', '崔步勇', '최부용'], 'cameo', '特别出演第 4 集'],
+    ['2023.10.25', 'film', 'Brave Citizen', '勇敢的市民', '용감한 시민', '', '电影', ['Han Su-gang', '韩秀钢', '한수강'], 'lead', '韩国院线上映'],
+    ['2024.01.26', 'film', 'Badland Hunters', '乌有之地', '황야', '', '电影', ['Choi Ji-wan', '崔知关', '최지완'], 'lead', 'Netflix 上线'],
+    ['2024.02.28', 'tv', 'The Impossible Heir', '篡位', '로얄로더', 12, 'Disney+', ['Kang In-ha', '强仁夏', '강인하'], 'lead', ''],
+    ['2024.05.31', 'tv', 'Dreaming of a Freaking Fairy Tale', '我光明正大想成为灰姑娘', '나는 대놓고 신데렐라를 꿈꾼다', 10, 'TVING', ['Moon Cha-min', '文车民', '문차민'], 'lead', ''],
+    ['2025.01.06', 'tv', 'The Queen Who Crowns', '元敬', '원경', 12, 'tvN', ['King Sejong', '世宗大王', '세종'], 'cameo', '特别出演第 12 集'],
+    ['2025.02.14', 'tv', 'Melo Movie', '我们的浪漫电影', '멜로무비', 10, 'Netflix', ['Hong Si-jun', '洪始俊', '홍시준'], 'lead', '演唱 OST《Under Sunset》'],
+    ['2025.03.07', 'tv', 'When Life Gives You Tangerines', '苦尽柑来遇见你', '폭싹 속았수다', 16, 'Netflix', ['Park Yeong-bum', '朴英凡', '박영범'], 'lead', ''],
+    ['2025.04.25', 'tv', 'Weak Hero Class 2', '弱美男英雄Class 2', '약한영웅 Class 2', 8, 'Netflix', ['Geum Seong-je', '金成帝', '금성제'], 'lead', '获 Fundex <b>OTT 最佳男配角</b>'],
+    ['2025.04.30', 'tv', 'Pump Up the Healthy Love', '24小时健身俱乐部', '24시 헬스클럽', 12, 'KBS2', ['Do Hyeon-joong', '都贤重', '도현중'], 'lead', '获 KBS 演技大赏<b>优秀奖</b>'],
+    ['2025.10.29', 'film', 'Tokyo Taxi', '东京出租车', 'TOKYOタクシー', '', '电影', ['Kim Young-gi', '金荣基', '김영기'], 'cameo', '东京国际电影节首映，2025.11.21 日本院线上映', '暂无韩文片名，这里写的是日文原名'],
+    ['2026.05.30', 'tv', 'Reborn Rookie', '新进社员姜会长', '신입사원 강회장', 12, 'JTBC', ['Hwang Jun-hyeon / Kang Yong-ho', '黄浚炫 / 姜龙虎', '황준현 / 강용호'], 'lead', '一人分饰两角'],
+    ['2026.08.07', 'tv', 'Our Sticky Love', '我的荒糖恋爱', '이런 엿 같은 사랑', 12, 'Netflix', ['Kaito', '海斗', '카이토'], 'cameo', '特别出演第 3、8、9、12 集'],
+    ['2026.08.29', 'tv', 'Four Hands, Two Sonatas', '四手联弹，两首奏鸣曲', '포핸즈', 12, 'tvN / Netflix', ['Choi Jeong-yo', '崔正瑶', '최정요'], 'lead', '入伍前拍摄的最后一部作品，入伍后播出'],
+    ['2026.10.07', 'film', 'Sinner', '亲笔', '자필', '', '釜山国际电影节', ['Eun-su', '恩秀', '은수'], 'cameo', '釜山国际电影节首映，院线上映日期未定', '中文名为直译']
+  ];
+  // 角色图片（1:1 方图）：键是英文作品名，值是图片地址；没有图的显示占位方框
+  const ROLE_IMG = {};
+  const RT = {lead: ['主演', 'b-lead'], sup: ['配角', 'b-sup'], cameo: ['特别出演', 'b-cam']};
+  const ntv = FILMO.filter(f => f[1] === 'tv').length, nfilm = FILMO.length - ntv;
+  document.getElementById('fstat').innerHTML = `<div><b>${ntv}</b><span>部电视剧</span></div><div><b>${nfilm}</b><span>部电影</span></div>`;
+  const tri = a => a.map(v => v ? esc(v) : '—').join(' <i class="sep">/</i> ');
+  function renderFilmo(f) {
+    const list = FILMO.filter(x => f === 'all' || x[1] === f);
+    const years = [...new Set(list.map(x => x[0].slice(0, 4)))];
+    document.getElementById('flist').innerHTML = years.map(y => `<section class="fyear"><div class="fy">${y}</div><ul class="fl">${
+      list.filter(x => x[0].startsWith(y)).map(x => {
+        const r = RT[x[8]];
+        const roleKnown = x[7].some(Boolean);
+        const img = ROLE_IMG[x[2]];
+        const pic = img ? `<div class="pic has"><img src="${img}" alt="${esc(x[7][1] || x[2])}"></div>`
+          : `<div class="pic ph" role="img" aria-label="角色图片待补"><b>${esc(x[7][2] || x[7][1] || '?')}</b><span>图片待补</span></div>`;
+        return `<li class="fi ${x[1]}"><span class="fd">${x[0].length > 4 ? x[0].slice(5) : '—'}</span>${pic}<div>
+          <div class="ft">${esc(x[2])}${r ? `<span class="badge ${r[1]}">${r[0]}</span>` : ''}${x[10] ? `<span class="unsure">待核实：${x[10]}</span>` : ''}</div>
+          <div class="fn">${tri([x[3], x[4]])}</div>
+          <div class="fm"><span>${x[1] === 'tv' ? '电视剧' : '电影'}</span>${x[6] ? `<span>${x[6]}</span>` : ''}${x[5] ? `<span>${x[5]} 集</span>` : ''}</div>
+          <div class="fr"><span class="frl">饰</span>${roleKnown ? tri(x[7]) : '未公开'}</div>
+          ${x[9] ? `<div class="fnote">${x[9]}</div>` : ''}</div></li>`;
+      }).join('')}</ul></section>`).join('');
+  }
+  renderFilmo('all');
+  document.getElementById('ftabs').addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-f]');
+    if (!b) return;
+    document.querySelectorAll('#ftabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderFilmo(b.dataset.f);
+  });
+  // 退伍倒计时：入伍 2026-07-21，按陆军现役 18 个月推算退伍日 2028-01-20（韩国时间）
+  {
+    const START = new Date(2026, 6, 21), END = new Date(2028, 0, 20);
+    const ENDT = Date.parse('2028-01-20T00:00:00+09:00');
+    const DAY = 864e5;
+    const total = Math.round((END - START) / DAY) + 1;
+    const t0 = new Date(); const today = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
+    const served = Math.max(0, Math.min(total, Math.round((today - START) / DAY) + 1));
+    const left = total - served;
+    document.getElementById('dd').textContent = left > 0 ? 'D-' + Math.ceil((ENDT - Date.now()) / DAY) : '已退伍';
+    document.getElementById('pbar').style.width = (served / total * 100).toFixed(1) + '%';
+    document.getElementById('pserved').textContent = `已服役 ${served} 天（${(served / total * 100).toFixed(1)}%）`;
+    document.getElementById('pleft').textContent = `还剩 ${left} 天`;
+    const pad = n => String(n).padStart(2, '0');
+    const tick = () => {
+      let ms = Math.max(0, ENDT - Date.now());
+      const d = Math.floor(ms / DAY); ms -= d * DAY;
+      const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+      const m = Math.floor(ms / 6e4); const sec = Math.floor((ms - m * 6e4) / 1e3);
+      document.getElementById('cd').textContent = d;
+      document.getElementById('ch').textContent = pad(h);
+      document.getElementById('cm').textContent = pad(m);
+      document.getElementById('cs').textContent = pad(sec);
+    };
+    // 军衔：按陆军 18 个月常规晋升推算（入伍当月算第 1 个月，每月 1 日晋升）
+    const RANKS = [[new Date(2026, 6, 21), '二等兵（이병）'], [new Date(2026, 8, 1), '一等兵（일병）'], [new Date(2027, 2, 1), '上等兵（상병）'], [new Date(2027, 8, 1), '兵长（병장）'], [new Date(2028, 0, 21), '已退伍']];
+    document.getElementById('rank').textContent = RANKS.filter(r => today >= r[0]).pop()?.[1] || '未入伍';
+    tick(); setInterval(tick, 1000);
+    let html = '';
+    for (let y = 2026, mo = 6; y < 2028 || (y === 2028 && mo === 0); mo === 11 ? (y++, mo = 0) : mo++) {
+      const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
+      const days = new Date(y, mo + 1, 0).getDate();
+      let c = '<i></i>'.repeat(lead);
+      for (let d = 1; d <= days; d++) {
+        const dt = new Date(y, mo, d);
+        let cls = '';
+        if (dt >= START && dt <= END) cls = +dt === +END ? 'ed' : dt <= today ? 'sv' : 'rs';
+        if (+dt === +today) cls += ' td';
+        c += `<i class="${cls}" title="${y}.${mo + 1}.${d}"></i>`;
+      }
+      html += `<div class="mm"><h4>${y}.${pad(mo + 1)}</h4><div class="mg">${c}</div></div>`;
+    }
+    document.getElementById('mini').innerHTML = html;
+  }
+  // 影视作品首播 / 首映日（来自影视作品数据，只取精确到日的）
+  let PREM;
+  function premiere(y, m, d) {
+    if (!PREM) {
+      PREM = {};
+      FILMO.filter(f => f[0].length === 10).forEach(f => {
+        const name = f[3] || f[2];
+        (PREM[f[0]] = PREM[f[0]] || []).push([`《${name}》${f[1] === 'tv' ? '首播' : '首映'}`, f[1] === 'tv' ? '首播' : '首映']);
+      });
+    }
+    const k = `${y}.${String(m + 1).padStart(2, '0')}.${String(d).padStart(2, '0')}`;
+    return PREM[k] || null;
+  }
+  // 专辑发行日（来自音乐作品数据：有曲目记录的专辑，且日期精确到日）
+  let ALB;
+  function albumDay(y, m, d) {
+    if (!ALB) {
+      ALB = {};
+      ERAS.forEach(e => e.groups.forEach(g => g.items.forEach(r => {
+        if (r[0] && r[0].length === 10 && TRACKS[r[1]]) (ALB[r[0]] = ALB[r[0]] || []).push(`${e.id === 'ukiss' ? 'U-KISS ' : e.id === 'unb' ? 'UNB ' : ''}《${r[1]}》发行`);
+      })));
+    }
+    return ALB[`${y}.${String(m + 1).padStart(2, '0')}.${String(d).padStart(2, '0')}`] || null;
+  }
+  // 演唱会、见面会：[日期, 类型(c=演唱会 f=见面会), 标注, 备注(可空)]
+  // 本人社交账号动态：[日期, 平台, 内容, 报道链接, 报道来源, 原帖链接(可空)]
+  // X @1ee_Jun_Yxxng 帖子日期由帖子 ID 换算（韩国时间），内容为中文概括
+  const POSTS = [
+    ['2014-08-16', 'X', '给 Hoon 的生日祝福：「我的日语老师兼室友哥哥，生日快乐」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/500630658461347840'],
+    ['2015-03-17', 'X', '「今天也开心！努力跑行程中！KISS ME 们今天过得好吗？」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/577762350540832770'],
+    ['2016-02-03', 'X', '「我的爱们！昨天很紧张，看到 KISS ME 的脸就有力气了，谢谢你们冒着冷来」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/694878828104011777'],
+    ['2016-02-26', 'X', '「旁边的是我亲妹妹！我们兄妹真的不像吗？」', '', '', 'https://x.com/1ee_Jun_Yxxng/status/703126272818286592'],
+    ['2017-01-17', 'X', '给基燮的生日祝福：「哥生日快乐，最最爱你」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/821163503545249792'],
+    ['2017-10-15', 'X', '「FLY」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/919444145156120576'],
+    ['2018-05-06', 'X', '「2018.05.06 #蒙面歌王 #指南针 是我！以后会更努力」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/993060344271724544'],
+    ['2020-05-09', 'X', '「给爸妈做早饭，半成功 ☺️」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1258908166521151489'],
+    ['2020-08-16', 'X', '给勋敏的生日祝福：「祝生日快乐，健健康康退伍回来」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1294669412578889728'],
+    ['2020-09-17', 'X', '拍摄结束回家路上的感想：秋天到了，今年只剩 4 个月，提醒大家戴口罩。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1306607126635188224'],
+    ['2020-10-02', 'X', '「好久没和爸爸拍照，成功留下回忆」中秋假期合照。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1311956099466051585'],
+    ['2021-02-22', 'X', '「今天在《Imitation》片场给导演唱了祝歌！」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1363528648062472192'],
+    ['2021-07-21', 'X', '「未公开照片，祝大家有美好的一天」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1417621743867338754'],
+    ['2022-01-17', 'X', '只发了 🙈 和照片。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1482904478928216070'],
+    ['2022-06-01', 'X', '「未公开照片。哈哈」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1531942774294974465'],
+    ['2022-09-07', 'X', '「Leo 呀，健康长大吧 ☺️」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1567366367451709441'],
+    ['2023-07-07', 'X', '「脸颊比心等各种比心我会练习的，我自己看也真的太不会了…」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1677158201941426178'],
+    ['2023-10-19', 'X', '「MBTI 测了 4 次变成 INTJ 了，就是想告诉大家…」', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1715010719312433405'],
+    ['2023-10-26', 'X', '分享香水：Maison Francis Kurkdjian Baccarat Rouge 540 Extrait de Parfum。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1717532004357443594'],
+    ['2023-12-20', 'X', '「想吃午餐肉泡菜炖、麻辣烫、拉面、意面。不想吃鸡胸肉。」', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1737478283535516111'],
+    ['2024-02-29', 'X', '感谢让「姜仁夏」更生动的摄影、灯光、Grip 团队，「我们又在《替我做梦》剧组直接重逢了」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1762896278491685008'],
+    ['2024-05-14', 'X', '提问箱之后写了几句话：读了大家的问题既感谢也反省；「5 月公开的作品也请期待（这次真的不是坏人）」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1790392184136733112'],
+    ['2024-09-17', 'X', '中秋问候：「正和家人度过愉快时光」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1835978685226356888'],
+    ['2024-10-24', 'X', '「要仔细看才美，要久看才可爱。那不是在挖鼻孔。」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1849261053609406676'],
+    ['2025-01-22', 'X', '生日感谢：「谢谢大家每年都记得我的生日，今年也会展现好的样子」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1881724783064399964'],
+    ['2025-05-05', 'X', '「近况。」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1919328707367346553'],
+    ['2025-06-10', 'X', '「近况。☺️」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1932112123645280458'],
+    ['2025-06-26', 'X', '「近况。」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1938083400658915611'],
+    ['2025-07-26', 'X', '「我出发了。」配图（台北见面会前一天）。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1948913663110508599'],
+    ['2025-08-06', 'X', '「In 澳门。」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1953091211910386078'],
+    ['2025-08-24', 'X', '感谢 TWS 申惟、炅敏 抽空一起拍视频。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1959567269778039217'],
+    ['2025-08-28', 'X', '「瞪眼比赛开始。」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1960991130994315280'],
+    ['2025-09-22', 'X', '#BOUNCEwithJUNYOUNG 发布前的感谢，「15 分钟后请好好享受」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1970046767392506346'],
+    ['2025-09-28', 'X', '感谢 3 天来现场和看直播的粉丝，「谢谢一起跳 Last Dance」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1972178459276595602'],
+    ['2025-10-06', 'X', '中秋感谢：「托大家的福过了丰盛的中秋」，家人很开心，不知道是在跟我聊天还是在看《想你》。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/1975145836284932561'],
+    ['2026-02-20', 'X', '「没有发言权吗？」配图。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/2024771512784626165'],
+    ['2026-02-20', 'X', '「连休拍摄中回了趟家…今晚不吃饭…还有那个孤独房不是我…」。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/2024763237393457461'],
+    ['2026-03-02', 'X', '只发了图片，没有配文。', '', '', 'https://x.com/1ee_Jun_Yxxng/status/2028414944866374063'],
+  ];
+  const PMAP = {}; POSTS.forEach(p => (PMAP[p[0]] = PMAP[p[0]] || []).push(p));
+  const EVENTS = [];
+  const addEv = (dates, t, label, note) => dates.forEach(d => EVENTS.push([d, t, label, note || '']));
+  addEv(['2014-07-16','2014-07-21','2014-07-23','2014-07-25','2014-07-27','2014-08-03','2014-08-05','2014-08-09','2014-08-10','2014-08-16','2014-08-19','2014-08-20','2014-08-22','2014-08-23','2014-08-24','2014-08-26','2014-08-27','2014-08-31'], 'c', 'U-KISS 日本巡演 Memories');
+  addEv(['2014-09-12'], 'c', 'U-KISS 日本武道馆演唱会');
+  addEv(['2014-09-21'], 'c', 'U-KISS 欧洲巡演 · 莫斯科');
+  addEv(['2014-09-24'], 'c', 'U-KISS 欧洲巡演 · 伦敦');
+  addEv(['2014-09-28'], 'c', 'U-KISS 欧洲巡演 · 巴黎');
+  addEv(['2015-08-16','2015-08-18','2015-08-19','2015-08-22','2015-08-24','2015-08-25','2015-08-27','2015-08-28','2015-08-30'], 'c', 'U-KISS 日本巡演 Action');
+  addEv(['2016-12-02','2016-12-04','2016-12-09','2016-12-10','2016-12-15','2016-12-23','2016-12-25'], 'c', 'U-KISS 日本巡演 5 周年');
+  addEv(['2017-09-30','2017-10-07','2017-10-09'], 'c', 'U-KISS 日本巡演 Stay with U');
+  addEv(['2017-11-20','2017-11-21'], 'f', 'U-KISS 韩国见面会 KISS HOLIC');
+  addEv(['2017-12-09'], 'c', 'U-KISS 东京特别演唱会');
+  addEv(['2018-03-03'], 'f', 'UNB 首次见面会 · 首尔');
+  addEv(['2018-04-22','2018-04-23','2018-04-25'], 'c', 'UNB 日本 Zepp 巡演', '计划日期，未确认是否举行');
+  addEv(['2019-01-27'], 'c', 'UNB 日本告别演唱会');
+  addEv(['2019-02-04'], 'c', '个人 Showcase · 东京', '日期有出入');
+  addEv(['2019-04-06'], 'c', '个人演唱会 · 大阪');
+  addEv(['2019-04-08'], 'c', '个人演唱会 · 东京');
+  addEv(['2019-09-22','2019-09-23'], 'f', '秀贤 & Jun 见面会 · 首尔');
+  addEv(['2025-05-10'], 'f', '个人见面会 THE MOMENT · 东京');
+  addEv(['2025-07-19','2025-07-20'], 'f', '个人见面会 Scene by JUNYOUNG · 首尔');
+  addEv(['2025-07-27'], 'f', '个人见面会 · 台北');
+  addEv(['2025-08-02'], 'f', '个人见面会 · 澳门');
+  addEv(['2025-08-16'], 'f', '个人见面会 · 雅加达（已取消）');
+  addEv(['2025-08-30'], 'f', '个人见面会 · 吉隆坡');
+  const EVMAP = {};
+  EVENTS.forEach(e => (EVMAP[e[0]] = EVMAP[e[0]] || []).push(e));
+  // 纪念日：生日 1.22（1997）、出道日 6.2（2014）、电视剧出道日 10.11（2017）
+  const ANNIV = [[0, 22, 1997, '生日', '岁生日'], [5, 2, 2014, '出道日', '出道 %n 周年'], [9, 11, 2017, '电视剧出道日', '电视剧出道 %n 周年']];
+  function anniv(y, m, d) {
+    const a = ANNIV.find(x => x[0] === m && x[1] === d && y >= x[2]);
+    if (!a) return '';
+    const n = y - a[2];
+    if (a[3] === '生日') return `生日 · ${n} 岁`;
+    return n === 0 ? '' : a[4].replace('%n', n);
+  }
+  const CN = ['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+  const WD = ['一','二','三','四','五','六','日'];
+  // 月份页：日历下面按日期列出本月所有事
+  function monthList(y, m) {
+    const days = new Date(y, m + 1, 0).getDate(), WK = '日一二三四五六';
+    let out = '';
+    for (let d = 1; d <= days; d++) {
+      const it = dayItems(y, m, d);
+      if (!it.length) continue;
+      out += `<li class="ml-day"><a class="ml-d" href="#y${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}"><b>${d}</b><span>周${WK[new Date(y, m, d).getDay()]}</span></a><ul>${it.map(itemLi).join('')}</ul></li>`;
+    }
+    return `<section class="mlist" aria-label="本月事项"><h3 class="mlh">本月事项</h3>${out ? `<ul class="ml">${out}</ul>` : '<p class="ml-empty">这个月暂时没有记录。</p>'}</section>`;
+  }
+  const itemLi = i => `<li class="ml-i ${i[0]}"><span class="ml-t">${i[1]}</span><div>${i[2]}</div></li>`;
+  function dayItems(y, m, d) {
+    {
+      const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const it = [];
+      const an = anniv(y, m, d); if (an) it.push(['anv', '纪念日', esc(an)]);
+      (premiere(y, m, d) || []).forEach(x => it.push(['prm', x[1], esc(x[0])]));
+      (albumDay(y, m, d) || []).forEach(x => it.push(['abm', '发行', esc(x)]));
+      (EVMAP[key] || []).forEach(x => it.push(['evt' + (x[2].includes('取消') ? ' xx' : ''), x[1] === 'c' ? '演唱会' : '见面会', esc(x[2]) + (x[3] ? `<span class="unsure">待核实：${esc(x[3])}</span>` : '')]));
+      (PMAP[key] || []).forEach(x => it.push(['pst', x[1] + ' 动态', esc(x[2]) + (x[5] ? ` <a href="${x[5]}" target="_blank" rel="noopener">查看原帖 ↗</a>` : '')]));
+      return it;
+    }
+  }
+  function month(y, m, single) {
+    const lead = (new Date(y, m, 1).getDay() + 6) % 7;
+    const days = new Date(y, m + 1, 0).getDate();
+    const isCur = y === thisYear && m === now.getMonth();
+    let cells = WD.map((w, i) => `<div class="wd${i > 4 ? ' we' : ''}">${w}</div>`).join('');
+    for (let i = 0; i < lead; i++) cells += '<div></div>';
+    for (let d = 1; d <= days; d++) {
+      const col = (lead + d - 1) % 7;
+      const today = isCur && d === now.getDate();
+      const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const u = UPDATES[key] || (PMAP[key] && { level: 'normal' });
+      const major = u && u.level === 'major';
+      const mark = !u ? '' : major
+        ? `<span class="lbl"><span class="dot"></span>${u.label}</span>`
+        : `<span class="dot" aria-label="有 ${(PMAP[key] || []).length || 1} 条动态"></span>`;
+      const tip = !u ? '' : ` title="${major ? u.label : '这天有更新'}"`;
+      const an = anniv(y, m, d);
+      const pm = premiere(y, m, d);
+      const al = albumDay(y, m, d);
+      const ev = EVMAP[key];
+      const evl = ev ? `<span class="elb"><span class="pf">${ev.map(x => esc(x[2])).join('<br>')}</span><span class="ps">${ev[0][1] === 'c' ? '演唱会' : '见面会'}</span></span>` : '';
+      const all = al ? `<span class="blb"><span class="pf">${al.map(esc).join('<br>')}</span><span class="ps">发行</span></span>` : '';
+      const pml = pm ? `<span class="plb"><span class="pf">${pm.map(x => esc(x[0])).join('<br>')}</span><span class="ps">${pm[0][1]}</span></span>` : '';
+      const num = an ? `<span class="ring">${d}</span>` : d;
+      const anl = an ? `<span class="alb"><span class="af">${an}</span><span class="as">${an.startsWith('生日') ? '生日' : an.startsWith('电视剧') ? '剧出道' : '出道'}</span></span>` : '';
+      const hp = ` data-day="${key}" role="link" tabindex="0"`;
+      cells += `<div${hp} class="d${PMAP[key] ? ' haspost' : ''}${col > 4 ? ' we' : ''}${today ? ' today' : ''}${major ? ' major' : ''}${an ? ' anniv' : ''}${pm && !an ? ' prem' : ''}${al && !an && !pm ? ' alb-d' : ''}${ev && !an && !pm && !al ? ' ev-d' : ''}${ev && ev[0][2].includes('取消') ? ' ev-x' : ''}"${an ? ` title="${an}"` : pm || al || ev ? ` title="${esc([...(pm || []).map(x => x[0]), ...(al || []), ...(ev || []).map(x => x[2] + (x[3] ? '（待核实：' + x[3] + '）' : ''))].join('、'))}"` : PMAP[key] ? ' title="有动态 · 点击查看这一天"' : ' title="点击查看这一天"'}>${num}${anl}${pml}${all}${evl}${mark}</div>`;
+    }
+    const ym = `${y}-${String(m + 1).padStart(2, '0')}`;
+    return `<section class="month${isCur ? ' cur' : ''}${single ? ' solo' : ' golink'}" aria-label="${y}年${m + 1}月"${single ? '' : ` data-ym="${ym}" title="点击空白处进入 ${y} 年 ${m + 1} 月"`}>
+      <h3 class="mh"><span class="mn">${String(m + 1).padStart(2, '0')}</span><span class="mc">${CN[m]}月</span>${single ? '' : `<a class="mgo" href="#y${ym}">查看本月 →</a>`}</h3>
+      <div class="grid">${cells}</div></section>`;
+  }
+
+  const home = document.getElementById('home'), yv = document.getElementById('year');
+  function route() {
+    const mv = document.getElementById('music'), dv = document.getElementById('drama');
+    mv.hidden = location.hash !== '#music';
+    dv.hidden = location.hash !== '#drama';
+    if (!mv.hidden || !dv.hidden) { home.hidden = true; yv.hidden = true; document.title = (mv.hidden ? '影视作品' : '音乐作品') + ' · 李濬荣追星站'; window.scrollTo(0, 0); return; }
+    const back = document.getElementById('yback');
+    const dm = /^#y(\d{4})-(\d{2})-(\d{2})$/.exec(location.hash);
+    if (dm) {
+      const y = +dm[1], mo = +dm[2] - 1, d = +dm[3], dt = new Date(y, mo, d);
+      if (y >= FIRST && y <= LAST && dt.getMonth() === mo) {
+        const WK = '日一二三四五六', p2s = n => String(n).padStart(2, '0'), ymKey = `${y}-${p2s(mo + 1)}`;
+        home.hidden = true; yv.hidden = false;
+        back.href = '#y' + ymKey; back.innerHTML = `← <b>${y} 年 ${mo + 1} 月</b>`;
+        document.getElementById('ybig').innerHTML = `${y}<span class="ybm">.${p2s(mo + 1)}.${p2s(d)}</span><span class="ywk">周${WK[dt.getDay()]}</span>`;
+        const it = dayItems(y, mo, d);
+        document.getElementById('months').innerHTML = `<section class="mlist dayv" aria-label="当天事项"><h3 class="mlh">当天事项${it.length ? ` · ${it.length} 件` : ''}</h3>${it.length ? `<ul class="dl">${it.map(itemLi).join('')}</ul>` : '<p class="ml-empty">这一天暂时没有记录。</p>'}</section>`;
+        const pv = new Date(y, mo, d - 1), nx = new Date(y, mo, d + 1);
+        const h = t => `#y${t.getFullYear()}-${p2s(t.getMonth() + 1)}-${p2s(t.getDate())}`, lab = t => `${t.getMonth() + 1}.${t.getDate()}`;
+        const p = document.getElementById('prev'), n = document.getElementById('next'), p2 = document.getElementById('prev2'), n2 = document.getElementById('next2');
+        p.textContent = '← 前一天'; n.textContent = '后一天 →';
+        p.href = p2.href = h(pv); n.href = n2.href = h(nx);
+        [p, p2].forEach(e => e.setAttribute('aria-disabled', pv.getFullYear() < FIRST)); [n, n2].forEach(e => e.setAttribute('aria-disabled', nx.getFullYear() > LAST));
+        p2.innerHTML = `← 前一天 <b>${lab(pv)}</b>`; n2.innerHTML = `<b>${lab(nx)}</b> 后一天 →`;
+        document.title = `${y} 年 ${mo + 1} 月 ${d} 日 · 李濬荣追星站`;
+        window.scrollTo(0, 0); return;
+      }
+    }
+    const mm = /^#y(\d{4})-(\d{2})$/.exec(location.hash);
+    if (mm && +mm[1] >= FIRST && +mm[1] <= LAST && +mm[2] >= 1 && +mm[2] <= 12) {
+      const y = +mm[1], mo = +mm[2] - 1;
+      home.hidden = true; yv.hidden = false;
+      back.href = '#y' + y; back.innerHTML = `← <b>${y}</b> 年`;
+      document.getElementById('ybig').innerHTML = `${y}<span class="ybm">.${String(mo + 1).padStart(2, '0')}</span>`;
+      document.getElementById('months').innerHTML = month(y, mo, true) + monthList(y, mo);
+      const pv = mo ? [y, mo - 1] : [y - 1, 11], nx = mo < 11 ? [y, mo + 1] : [y + 1, 0];
+      const h = a => '#y' + a[0] + '-' + String(a[1] + 1).padStart(2, '0');
+      const pOff = pv[0] < FIRST, nOff = nx[0] > LAST;
+      const p = document.getElementById('prev'), n = document.getElementById('next'), p2 = document.getElementById('prev2'), n2 = document.getElementById('next2');
+      p.textContent = '← 上个月'; n.textContent = '下个月 →';
+      p.href = p2.href = h(pv); n.href = n2.href = h(nx);
+      [p, p2].forEach(e => e.setAttribute('aria-disabled', pOff)); [n, n2].forEach(e => e.setAttribute('aria-disabled', nOff));
+      p2.innerHTML = `← 上个月 <b>${pv[0] !== y ? pv[0] + '.' : ''}${pv[1] + 1}月</b>`;
+      n2.innerHTML = `<b>${nx[0] !== y ? nx[0] + '.' : ''}${nx[1] + 1}月</b> 下个月 →`;
+      document.title = `${y} 年 ${mo + 1} 月 · 李濬荣追星站`;
+      window.scrollTo(0, 0); return;
+    }
+    back.href = '#'; back.innerHTML = '← <b>李濬荣</b> 首页';
+    document.getElementById('prev').textContent = '← 上一年'; document.getElementById('next').textContent = '下一年 →';
+    document.getElementById('prev2').innerHTML = '← 上一年 <b id="py"></b>'; document.getElementById('next2').innerHTML = '<b id="ny"></b> 下一年 →';
+    const m = /^#y(\d{4})$/.exec(location.hash);
+    const y = m ? +m[1] : 0;
+    if (y >= FIRST && y <= LAST) {
+      home.hidden = true; yv.hidden = false;
+      document.getElementById('ybig').textContent = y;
+      document.getElementById('months').innerHTML = Array.from({length: 12}, (_, i) => month(y, i)).join('');
+      const p = document.getElementById('prev'), n = document.getElementById('next');
+      p.href = '#y' + (y - 1); p.setAttribute('aria-disabled', y <= FIRST);
+      n.href = '#y' + (y + 1); n.setAttribute('aria-disabled', y >= LAST);
+      const p2 = document.getElementById('prev2'), n2 = document.getElementById('next2');
+      p2.href = p.href; p2.setAttribute('aria-disabled', y <= FIRST); document.getElementById('py').textContent = y - 1;
+      n2.href = n.href; n2.setAttribute('aria-disabled', y >= LAST); document.getElementById('ny').textContent = y + 1;
+      document.title = y + ' · 李濬荣追星站';
+    } else {
+      home.hidden = false; yv.hidden = true;
+      document.title = '李濬荣追星站';
+    }
+    window.scrollTo(0, 0);
+  }
+  const dlg = document.getElementById('pdlg');
+  function openPosts(key) {
+    const ps = PMAP[key]; if (!ps) return;
+    const [yy, mm, dd] = key.split('-');
+    document.getElementById('pdh').textContent = `${+yy} 年 ${+mm} 月 ${+dd} 日 · ${ps.length} 条动态`;
+    document.getElementById('pdbody').innerHTML = ps.map(p => `<article class="pc"><span class="pplat">${esc(p[1])}</span><p>${esc(p[2])}</p><div class="plinks">${p[5] ? `<a href="${p[5]}" target="_blank" rel="noopener">在 ${esc(p[1])} 查看原帖 ↗</a>` : ''}${p[3] ? `<a href="${p[3]}" target="_blank" rel="noopener">查看报道 · ${esc(p[4])} ↗</a>` : ''}</div></article>`).join('');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  document.getElementById('months').addEventListener('click', e => { const dd = e.target.closest('[data-day]'); if (dd) { location.hash = '#y' + dd.dataset.day; return; } const c = e.target.closest('[data-post]'); if (c) { openPosts(c.dataset.post); return; } if (e.target.closest('.d, a')) return; const sec = e.target.closest('[data-ym]'); if (sec) location.hash = '#y' + sec.dataset.ym; });
+  document.getElementById('months').addEventListener('keydown', e => { const dd = e.target.closest('[data-day]'); if (dd && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = '#y' + dd.dataset.day; return; } const c = e.target.closest('[data-post]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPosts(c.dataset.post); } });
+  document.getElementById('pdx').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
