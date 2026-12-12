@@ -627,7 +627,7 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
     if (!ALB) {
       ALB = {};
       ERAS.forEach(e => e.groups.forEach(g => g.items.forEach(r => {
-        if (r[0] && r[0].length === 10 && TRACKS[r[1]]) (ALB[r[0]] = ALB[r[0]] || []).push(`${e.id === 'ukiss' ? 'U-KISS ' : e.id === 'unb' ? 'UNB ' : ''}《${r[1]}》发行`);
+        if (r[0] && r[0].length === 10 && TRACKS[r[1]] && r[2] !== 'DVD') (ALB[r[0]] = ALB[r[0]] || []).push(`${e.id === 'ukiss' ? 'U-KISS ' : e.id === 'unb' ? 'UNB ' : ''}《${r[1]}》发行`);
       })));
     }
     return ALB[`${y}.${String(m + 1).padStart(2, '0')}.${String(d).padStart(2, '0')}`] || null;
