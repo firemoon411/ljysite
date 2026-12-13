@@ -302,7 +302,6 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
         <h2 class="mtitle">影视作品</h2>
         <p class="msub">2017.10.11 以 tvN《付岩洞复仇者们》电视剧出道</p>
       </div>
-      <div class="fstat" id="fstat"></div>
     </div>
     <nav class="ftabs" id="ftabs">
       <button data-f="all" aria-pressed="true">全部</button>
@@ -595,17 +594,19 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
     ['2025.03.07', 'tv', 'When Life Gives You Tangerines', '苦尽柑来遇见你', '폭싹 속았수다', 16, 'Netflix', ['Park Yeong-bum', '朴英凡', '박영범'], 'lead', ''],
     ['2025.04.25', 'tv', 'Weak Hero Class 2', '弱美男英雄Class 2', '약한영웅 Class 2', 8, 'Netflix', ['Geum Seong-je', '金成帝', '금성제'], 'lead', '获 Fundex <b>OTT 最佳男配角</b>'],
     ['2025.04.30', 'tv', 'Pump Up the Healthy Love', '24小时健身俱乐部', '24시 헬스클럽', 12, 'KBS2', ['Do Hyeon-joong', '都贤重', '도현중'], 'lead', '获 KBS 演技大赏<b>优秀奖</b>'],
-    ['2025.10.29', 'film', 'Tokyo Taxi', '东京出租车', 'TOKYOタクシー', '', '电影', ['Kim Young-gi', '金荣基', '김영기'], 'cameo', '东京国际电影节首映，2025.11.21 日本院线上映', '暂无韩文片名，这里写的是日文原名'],
+    ['2025.10.29', 'film', 'Tokyo Taxi', '东京出租车', 'TOKYOタクシー', '', '电影', ['Kim Young-gi', '金荣基', '김영기'], 'cameo', '东京国际电影节首映，2025.11.21 日本院线上映'],
     ['2026.05.30', 'tv', 'Reborn Rookie', '新进社员姜会长', '신입사원 강회장', 12, 'JTBC', ['Hwang Jun-hyeon / Kang Yong-ho', '黄浚炫 / 姜龙虎', '황준현 / 강용호'], 'lead', '一人分饰两角'],
     ['2026.08.07', 'tv', 'Our Sticky Love', '我的荒糖恋爱', '이런 엿 같은 사랑', 12, 'Netflix', ['Kaito', '海斗', '카이토'], 'cameo', '特别出演第 3、8、9、12 集'],
     ['2026.08.29', 'tv', 'Four Hands, Two Sonatas', '四手联弹，两首奏鸣曲', '포핸즈', 12, 'tvN / Netflix', ['Choi Jeong-yo', '崔正瑶', '최정요'], 'lead', '入伍前拍摄的最后一部作品，入伍后播出'],
     ['2026.10.07', 'film', 'Sinner', '亲笔', '자필', '', '釜山国际电影节', ['Eun-su', '恩秀', '은수'], 'cameo', '釜山国际电影节首映，院线上映日期未定', '中文名为直译']
   ];
   // 角色图片（1:1 方图）：键是英文作品名，值是图片地址；没有图的显示占位方框
-  const ROLE_IMG = {};
+  const ROLE_IMG = {
+    'Four Hands, Two Sonatas': 'img/role-four-hands.webp',
+    'Let Me Be Your Knight': 'img/role-let-me-be-your-knight.webp',
+    'Avengers Social Club': 'img/role-avengers-social-club.webp'
+  };
   const RT = {lead: ['主演', 'b-lead'], sup: ['配角', 'b-sup'], cameo: ['特别出演', 'b-cam']};
-  const ntv = FILMO.filter(f => f[1] === 'tv').length, nfilm = FILMO.length - ntv;
-  document.getElementById('fstat').innerHTML = `<div><b>${ntv}</b><span>部电视剧</span></div><div><b>${nfilm}</b><span>部电影</span></div>`;
   const tri = a => a.map(v => v ? esc(v) : '—').join(' <i class="sep">/</i> ');
   function renderFilmo(f) {
     const list = FILMO.filter(x => f === 'all' || x[1] === f);
