@@ -602,7 +602,11 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
     ['2026.10.07', 'film', 'Sinner', '亲笔', '자필', '', '釜山国际电影节', ['Eun-su', '恩秀', '은수'], 'cameo', '釜山国际电影节首映，院线上映日期未定', '中文名为直译']
   ];
   // 角色图片（1:1 方图）：键是英文作品名，值是图片地址；没有图的显示占位方框
-  const ROLE_IMG = {};
+  const ROLE_IMG = {
+    'Four Hands, Two Sonatas': 'img/role-four-hands.webp',
+    'Let Me Be Your Knight': 'img/role-let-me-be-your-knight.webp',
+    'Avengers Social Club': 'img/role-avengers-social-club.webp'
+  };
   const RT = {lead: ['主演', 'b-lead'], sup: ['配角', 'b-sup'], cameo: ['特别出演', 'b-cam']};
   const ntv = FILMO.filter(f => f[1] === 'tv').length, nfilm = FILMO.length - ntv;
   document.getElementById('fstat').innerHTML = `<div><b>${ntv}</b><span>部电视剧</span></div><div><b>${nfilm}</b><span>部电影</span></div>`;
