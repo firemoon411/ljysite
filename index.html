@@ -302,7 +302,6 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
         <h2 class="mtitle">影视作品</h2>
         <p class="msub">2017.10.11 以 tvN《付岩洞复仇者们》电视剧出道</p>
       </div>
-      <div class="fstat" id="fstat"></div>
     </div>
     <nav class="ftabs" id="ftabs">
       <button data-f="all" aria-pressed="true">全部</button>
@@ -608,8 +607,6 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
     'Avengers Social Club': 'img/role-avengers-social-club.webp'
   };
   const RT = {lead: ['主演', 'b-lead'], sup: ['配角', 'b-sup'], cameo: ['特别出演', 'b-cam']};
-  const ntv = FILMO.filter(f => f[1] === 'tv').length, nfilm = FILMO.length - ntv;
-  document.getElementById('fstat').innerHTML = `<div><b>${ntv}</b><span>部电视剧</span></div><div><b>${nfilm}</b><span>部电影</span></div>`;
   const tri = a => a.map(v => v ? esc(v) : '—').join(' <i class="sep">/</i> ');
   function renderFilmo(f) {
     const list = FILMO.filter(x => f === 'all' || x[1] === f);
