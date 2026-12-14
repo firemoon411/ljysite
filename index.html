@@ -9,7 +9,7 @@
    COLOUR white ground, near-black ink, one coral-red accent; night is deep ink with the same red
    TYPE Archivo 800 for numerals and latin name + Noto Sans SC
    LAYOUT home: name then full-width year rows. year view: big year + prev/next, months 3-up (2-up at 720, 1-up on phone) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#141216,#f3eff2);--mute:light-dark(#6d6670,#a59fa8);--line:light-dark(#e6e1e4,#2d2830);--acc:light-dark(#e2384f,#ff5a6e);--soft:light-dark(#fdecef,#2a171c);--card:light-dark(#faf8f9,#1a171c);--rest:light-dark(#f3d3d8,#3a2a2e);--pur:light-dark(#7a2fb8,#c89bff);--purbg:light-dark(#f2e8fc,#271a36);--blu:light-dark(#1f5fbf,#7fb0ff);--blubg:light-dark(#e6efff,#14223a);--org:light-dark(#c25a00,#ffa24d);--orgbg:light-dark(#fff0e0,#33220f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#141216,#f3eff2);--mute:light-dark(#6d6670,#a59fa8);--line:light-dark(#e6e1e4,#2d2830);--acc:light-dark(#e2384f,#ff5a6e);--soft:light-dark(#fdecef,#2a171c);--card:light-dark(#faf8f9,#1a171c);--rest:light-dark(#f3d3d8,#3a2a2e);--pur:light-dark(#7a2fb8,#c89bff);--purbg:light-dark(#f2e8fc,#271a36);--blu:light-dark(#1f5fbf,#7fb0ff);--blubg:light-dark(#e6efff,#14223a);--org:light-dark(#c25a00,#ffa24d);--orgbg:light-dark(#fff0e0,#33220f);--grn:light-dark(#2b7a1f,#8fdc7a);--grnbg:light-dark(#e9f6e3,#16261a);--cyn:light-dark(#0a6f80,#6fd3e3);--cynbg:light-dark(#e0f4f7,#0f2629);--gld:light-dark(#8a6400,#f0c24a);--gldbg:light-dark(#fff5cf,#2e2610)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -177,7 +177,7 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
 .ml-t{flex:none;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
 .ml-i a{color:var(--ink);font-size:14px;white-space:nowrap}.ml-i .unsure{display:block;font-size:13px;color:var(--mute)}
 .anv .ml-t,.pst .ml-t{background:var(--soft);color:var(--acc)}.prm .ml-t{background:var(--orgbg);color:var(--org)}
-.abm .ml-t{background:var(--blubg);color:var(--blu)}.evt .ml-t{background:var(--purbg);color:var(--pur)}
+.abm .ml-t{background:var(--blubg);color:var(--blu)}.air .ml-t{background:var(--grnbg);color:var(--grn)}.prs .ml-t{background:var(--cynbg);color:var(--cyn)}.awd .ml-t{background:var(--gldbg);color:var(--gld)}.awd.nom .ml-t{background:transparent;box-shadow:inset 0 0 0 1px var(--gld)}.evt .ml-t{background:var(--purbg);color:var(--pur)}
 .evt.xx div{text-decoration:line-through;color:var(--mute)}.ml-empty{color:var(--mute);margin:8px 0 0}
 @media(max-width:600px){.ml-day{grid-template-columns:44px minmax(0,1fr);gap:10px}.ml-i{flex-direction:column;gap:2px}.ml-d b{font-size:22px}.mlist{padding:16px}}
 .mn{font:800 34px/1 Archivo,sans-serif;letter-spacing:-.02em}
@@ -217,12 +217,15 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
 .d.ev-x .elb{text-decoration:line-through}
 .elb{margin-top:4px;font-size:13px;font-weight:700;color:var(--pur);line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .elb .ps{display:none}
+.d.awd-d{background:var(--gldbg);border-color:var(--gldbg)}.d.prs-d{background:var(--cynbg);border-color:var(--cynbg)}.d.air-d{background:var(--grnbg);border-color:var(--grnbg)}
+.wlb,.clb,.glb{display:-webkit-box;margin-top:4px;font-size:13px;font-weight:700;line-height:1.25;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.wlb{color:var(--grn)}.clb{color:var(--cyn)}.glb{color:var(--gld)}.wlb .ps,.clb .ps,.glb .ps{display:none}
 .d.prem{background:var(--orgbg);border-color:var(--orgbg)}
 .plb{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--org);line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .d.today{background:var(--acc);color:#fff;font-weight:700}
 @media(max-width:860px){.mil{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.era{grid-template-columns:minmax(0,1fr);gap:16px}.eh{position:static}}
-@media(max-width:600px){.rel>li.albrow{grid-template-columns:80px minmax(0,1fr);gap:4px 14px}.albrow .cov{width:80px;grid-column:1;grid-row:1/span 2}.albrow .rd{grid-column:2}.albrow>div:last-child{grid-column:2}.cov b{font-size:13px}.plb{font-size:13px}.plb .pf{display:none}.plb .ps{display:inline}.blb .pf{display:none}.blb .ps{display:inline}.elb .pf{display:none}.elb .ps{display:inline}.ring{min-width:24px;height:24px;margin:0;font-size:13px}.alb{font-size:13px;margin-top:2px}.alb .af{display:none}.alb .as{display:inline}.tl{columns:auto!important}.fi{grid-template-columns:88px minmax(0,1fr);gap:4px 14px}.fi .pic{width:88px;grid-column:1;grid-row:1/span 2;align-self:start}.fi .fd{grid-column:2}.ph b{font-size:17px}.fyear{grid-template-columns:minmax(0,1fr);gap:8px}.fy{position:static}.fi{padding:14px}.fi>div:last-child{grid-column:2}.mil{padding:16px}.mini{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.works{grid-template-columns:minmax(0,1fr)}.dot{width:8px;height:8px;margin-top:4px}.lbl{margin-top:2px;overflow:visible;white-space:normal;font-size:13px;line-height:1.2}.d.major .dot{display:block;margin:4px 0 2px}.bar{display:none}.years a{grid-template-columns:minmax(0,1fr) auto}.tag{margin-left:8px}.month{padding:14px 10px 10px}.grid{gap:2px}.d{height:auto;min-height:48px;padding:4px 3px;font-size:14px}}
+@media(max-width:600px){.rel>li.albrow{grid-template-columns:80px minmax(0,1fr);gap:4px 14px}.albrow .cov{width:80px;grid-column:1;grid-row:1/span 2}.albrow .rd{grid-column:2}.albrow>div:last-child{grid-column:2}.cov b{font-size:13px}.plb{font-size:13px}.plb .pf{display:none}.plb .ps{display:inline}.blb .pf{display:none}.blb .ps{display:inline}.elb .pf{display:none}.elb .ps{display:inline}.wlb .pf,.clb .pf,.glb .pf{display:none}.wlb .ps,.clb .ps,.glb .ps{display:inline}.ring{min-width:24px;height:24px;margin:0;font-size:13px}.alb{font-size:13px;margin-top:2px}.alb .af{display:none}.alb .as{display:inline}.tl{columns:auto!important}.fi{grid-template-columns:88px minmax(0,1fr);gap:4px 14px}.fi .pic{width:88px;grid-column:1;grid-row:1/span 2;align-self:start}.fi .fd{grid-column:2}.ph b{font-size:17px}.fyear{grid-template-columns:minmax(0,1fr);gap:8px}.fy{position:static}.fi{padding:14px}.fi>div:last-child{grid-column:2}.mil{padding:16px}.mini{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.works{grid-template-columns:minmax(0,1fr)}.dot{width:8px;height:8px;margin-top:4px}.lbl{margin-top:2px;overflow:visible;white-space:normal;font-size:13px;line-height:1.2}.d.major .dot{display:block;margin:4px 0 2px}.bar{display:none}.years a{grid-template-columns:minmax(0,1fr) auto}.tag{margin-left:8px}.month{padding:14px 10px 10px}.grid{gap:2px}.d{height:auto;min-height:48px;padding:4px 3px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.years a,.bar{transition:none}}
 </style>
 
@@ -732,6 +735,77 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
   addEv(['2025-08-02'], 'f', '个人见面会 · 澳门');
   addEv(['2025-08-16'], 'f', '个人见面会 · 雅加达（已取消）');
   addEv(['2025-08-30'], 'f', '个人见面会 · 吉隆坡');
+  addEv(['2023-06-03'], 'f', '个人见面会「开学典礼」· 首尔');
+  addEv(['2024-10-06'], 'f', '粉丝活动「约定」· 横滨');
+  addEv(['2025-11-01'], 'f', '安可见面会 Scene by JUNYOUNG : Another Scene · 首尔');
+  // 电视剧播出日：[英文作品名(同 FILMO), [[日期, 集数], ...]]；主演标全部播出日，特别出演只标出场集
+  const AIRS = [
+    ['Avengers Social Club', [['2017-10-11','1'],['2017-10-12','2'],['2017-10-18','3'],['2017-10-19','4'],['2017-10-25','5'],['2017-10-26','6'],['2017-11-01','7'],['2017-11-02','8'],['2017-11-08','9'],['2017-11-09','10'],['2017-11-15','11'],['2017-11-16','12']]],
+    ['Goodbye to Goodbye', [['2018-05-26','1–4'],['2018-06-02','5–8'],['2018-06-09','9–12'],['2018-06-23','13–16'],['2018-06-30','17–20'],['2018-07-07','21–24'],['2018-07-14','25–28'],['2018-07-21','29–32'],['2018-07-28','33–36'],['2018-08-04','37–40']]],
+    ['Class of Lies', [['2019-07-17','1'],['2019-07-18','2'],['2019-07-24','3'],['2019-07-25','4'],['2019-07-31','5'],['2019-08-01','6'],['2019-08-07','7'],['2019-08-08','8'],['2019-08-14','9'],['2019-08-15','10'],['2019-08-21','11'],['2019-08-22','12'],['2019-08-28','13'],['2019-08-29','14'],['2019-09-04','15'],['2019-09-05','16']]],
+    ['Good Casting', [['2020-04-27','1'],['2020-04-28','2'],['2020-05-04','3'],['2020-05-05','4'],['2020-05-11','5'],['2020-05-12','6'],['2020-05-18','7'],['2020-05-19','8'],['2020-05-25','9'],['2020-05-26','10'],['2020-06-01','11'],['2020-06-02','12'],['2020-06-08','13'],['2020-06-09','14'],['2020-06-15','15'],['2020-06-16','16']]],
+    ['Backstreet Rookie', [['2020-06-20','2']]],
+    ['Please Don\'t Meet the Man', [['2020-11-10','1'],['2020-11-17','2'],['2020-11-24','3'],['2020-12-01','4'],['2020-12-08','5'],['2020-12-15','6'],['2020-12-22','7'],['2020-12-29','8'],['2021-01-05','9'],['2021-01-12','10']]],
+    ['Imitation', [['2021-05-07','1'],['2021-05-14','2'],['2021-05-21','3'],['2021-05-28','4'],['2021-06-04','5'],['2021-06-11','6'],['2021-06-18','7'],['2021-06-25','8'],['2021-07-02','9'],['2021-07-09','10'],['2021-07-16','11'],['2021-07-23','12']]],
+    ['D.P.', [['2021-08-27','3']]],
+    ['Let Me Be Your Knight', [['2021-11-07','1'],['2021-11-14','2'],['2021-11-21','3'],['2021-11-28','4'],['2021-12-05','5'],['2021-12-12','6'],['2021-12-19','7'],['2022-01-02','8'],['2022-01-09','9'],['2022-01-16','10'],['2022-01-23','11'],['2022-01-24','12']]],
+    ['May I Help You', [['2022-10-19','1'],['2022-10-20','2'],['2022-10-26','3'],['2022-10-27','4'],['2022-11-09','5'],['2022-11-10','6'],['2022-11-16','7'],['2022-11-17','8'],['2022-11-30','9'],['2022-12-01','10'],['2022-12-07','11'],['2022-12-08','12'],['2022-12-14','13'],['2022-12-15','14'],['2022-12-21','15'],['2022-12-22','16']]],
+    ['Mask Girl', [['2023-08-18','4']]],
+    ['The Impossible Heir', [['2024-02-28','1–2'],['2024-03-06','3–4'],['2024-03-13','5–6'],['2024-03-20','7–8'],['2024-03-27','9–10'],['2024-04-03','11–12']]],
+    ['Dreaming of a Freaking Fairy Tale', [['2024-05-31','1–2'],['2024-06-07','3–4'],['2024-06-14','5–6'],['2024-06-21','7–8'],['2024-06-28','9–10']]],
+    ['The Queen Who Crowns', [['2025-02-11','12']]],
+    ['Melo Movie', [['2025-02-14','1–10']]],
+    ['When Life Gives You Tangerines', [['2025-03-07','1–4'],['2025-03-14','5–8'],['2025-03-21','9–12'],['2025-03-28','13–16']]],
+    ['Weak Hero Class 2', [['2025-04-25','1–8']]],
+    ['Pump Up the Healthy Love', [['2025-04-30','1'],['2025-05-01','2'],['2025-05-07','3'],['2025-05-08','4'],['2025-05-14','5'],['2025-05-15','6'],['2025-05-21','7'],['2025-05-22','8'],['2025-05-28','9'],['2025-05-29','10'],['2025-06-04','11'],['2025-06-05','12']]],
+    ['Reborn Rookie', [['2026-05-30','1'],['2026-05-31','2'],['2026-06-06','3'],['2026-06-07','4'],['2026-06-13','5'],['2026-06-14','6'],['2026-06-20','7'],['2026-06-21','8'],['2026-06-27','9'],['2026-06-28','10'],['2026-07-04','11'],['2026-07-05','12']]],
+    ['Our Sticky Love', [['2026-08-07','3、8、9、12']]],
+    ['Four Hands, Two Sonatas', [['2026-08-29','1'],['2026-08-30','2'],['2026-09-05','3'],['2026-09-06','4'],['2026-09-12','5'],['2026-09-13','6'],['2026-09-19','7'],['2026-09-20','8'],['2026-09-26','9'],['2026-09-27','10'],['2026-10-03','11'],['2026-10-04','12']]]
+  ];
+  // 制作发表会 / 制作报告会：[日期, 英文作品名, 类型, 备注(可空)]
+  const PRESS = [
+    ['2017-09-27', 'Avengers Social Club', '制作发表会'],
+    ['2018-05-23', 'Goodbye to Goodbye', '制作发表会'],
+    ['2019-07-16', 'Class of Lies', '制作发表会'],
+    ['2020-04-22', 'Good Casting', '线上制作发表会'],
+    ['2020-11-10', 'Please Don\'t Meet the Man', '制作发表会'],
+    ['2021-05-07', 'Imitation', '线上制作发表会'],
+    ['2021-11-04', 'Let Me Be Your Knight', '制作发表会'],
+    ['2022-02-08', 'Love and Leashes', '制作报告会'],
+    ['2022-10-19', 'May I Help You', '制作发表会'],
+    ['2023-09-21', 'Brave Citizen', '制作报告会'],
+    ['2024-01-16', 'Badland Hunters', '制作报告会'],
+    ['2024-02-26', 'The Impossible Heir', '制作发表会'],
+    ['2024-05-29', 'Dreaming of a Freaking Fairy Tale', '制作发表会'],
+    ['2025-02-12', 'Melo Movie', '制作发表会'],
+    ['2025-04-21', 'Weak Hero Class 2', '制作发表会'],
+    ['2025-04-29', 'Pump Up the Healthy Love', '制作发表会'],
+    ['2026-05-28', 'Reborn Rookie', '制作发表会'],
+    ['2026-08-25', 'Four Hands, Two Sonatas', '线上制作发表会', '本人已入伍，播放入伍前录好的视频']
+  ];
+  // 颁奖典礼：[日期, 典礼, 结果]；结果以「入围」开头的是只入围没获奖
+  const AWARDS = [
+    ['2018-11-28', '韩国文化演艺大赏', '电视剧部门最佳新人奖（《离别已别离》）'],
+    ['2018-12-30', 'MBC 演技大赏', '最佳新人奖（《离别已别离》）'],
+    ['2020-12-31', 'SBS 演技大赏', '入围最佳新人奖（《Good Casting》）'],
+    ['2021-01-11', '第 5 届韩国音乐剧大奖', '新人奖（《SWAG AGE：呐喊，朝鲜！》）'],
+    ['2021-12-02', 'Asia Artist Awards 2021', 'Best Choice 演员奖'],
+    ['2021-12-31', 'SBS 演技大赏', '入围迷你剧浪漫喜剧部门优秀奖（《成为你的夜晚》）'],
+    ['2022-12-13', 'Asia Artist Awards 2022 · 名古屋', '最佳演员奖（《以一当百执事》）'],
+    ['2022-12-30', 'MBC 演技大赏', '入围迷你剧优秀奖、最佳情侣奖（《以一当百执事》）'],
+    ['2023-12-14', 'Asia Artist Awards 2023 · 马尼拉', '最佳演技奖（《勇敢的市民》《假面女郎》）'],
+    ['2025-07-18', '第 4 届青龙系列大奖', '入围最佳男配角（《弱美男英雄Class 2》）'],
+    ['2025-09-11', '《玩什么好呢》80 年代 MBC 首尔歌谣祭', '大赏、人气奖'],
+    ['2025-12-06', 'Asia Artist Awards 2025 · 高雄', '最佳演员奖'],
+    ['2025-12-29', 'APAN Star Awards', '优秀演技奖（《苦尽柑来遇见你》《24小时健身俱乐部》）'],
+    ['2025-12-29', 'MBC 演艺大赏', '入围新人奖（《玩什么好呢》）'],
+    ['2025-12-31', 'KBS 演技大赏', '迷你剧优秀奖、人气奖、最佳情侣奖（《24小时健身俱乐部》）']
+  ];
+  const workName = en => { const f = FILMO.find(x => x[2] === en); return f ? f[3] || f[2] : en; };
+  const AIRMAP = {}, PRSMAP = {}, AWDMAP = {};
+  AIRS.forEach(([en, eps]) => eps.forEach(([d, n]) => (AIRMAP[d] = AIRMAP[d] || []).push([en, `《${workName(en)}》第 ${n} 集`])));
+  PRESS.forEach(p => (PRSMAP[p[0]] = PRSMAP[p[0]] || []).push(`《${workName(p[1])}》${p[2]}${p[3] ? `（${p[3]}）` : ''}`));
+  AWARDS.forEach(a => (AWDMAP[a[0]] = AWDMAP[a[0]] || []).push([a[1], a[2]]));
   const EVMAP = {};
   EVENTS.forEach(e => (EVMAP[e[0]] = EVMAP[e[0]] || []).push(e));
   // 纪念日：生日 1.22（1997）、出道日 6.2（2014）、电视剧出道日 10.11（2017）、个人出道日 12.5（2019）
@@ -765,6 +839,9 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
       (premiere(y, m, d) || []).forEach(x => it.push(['prm', x[1], esc(x[0])]));
       (albumDay(y, m, d) || []).forEach(x => it.push(['abm', '发行', esc(x)]));
       (EVMAP[key] || []).forEach(x => it.push(['evt' + (x[2].includes('取消') ? ' xx' : ''), x[1] === 'c' ? '演唱会' : '见面会', esc(x[2]) + (x[3] ? `<span class="unsure">待核实：${esc(x[3])}</span>` : '')]));
+      (AWDMAP[key] || []).forEach(x => it.push(['awd' + (x[1].startsWith('入围') ? ' nom' : ''), x[1].startsWith('入围') ? '颁奖 · 入围' : '颁奖 · 获奖', esc(x[0]) + ' · ' + esc(x[1])]));
+      (PRSMAP[key] || []).forEach(x => it.push(['prs', '发布会', esc(x)]));
+      (AIRMAP[key] || []).forEach(x => it.push(['air', '播出', esc(x[1])]));
       (PMAP[key] || []).forEach(x => it.push(['pst', x[1] + ' 动态', esc(x[2]) + (x[5] ? ` <a href="${x[5]}" target="_blank" rel="noopener">查看原帖 ↗</a>` : '')]));
       return it;
     }
@@ -792,10 +869,17 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
       const evl = ev ? `<span class="elb"><span class="pf">${ev.map(x => esc(x[2])).join('<br>')}</span><span class="ps">${ev[0][1] === 'c' ? '演唱会' : '见面会'}</span></span>` : '';
       const all = al ? `<span class="blb"><span class="pf">${al.map(esc).join('<br>')}</span><span class="ps">发行</span></span>` : '';
       const pml = pm ? `<span class="plb"><span class="pf">${pm.map(x => esc(x[0])).join('<br>')}</span><span class="ps">${pm[0][1]}</span></span>` : '';
+      const aw = AWDMAP[key], pr = PRSMAP[key];
+      const ai = (AIRMAP[key] || []).filter(x => !(pm || []).some(p => p[0].startsWith(`《${workName(x[0])}》`)));
+      const span = (c, arr, short) => arr && arr.length ? `<span class="${c}"><span class="pf">${arr.map(esc).join('<br>')}</span><span class="ps">${short}</span></span>` : '';
+      const extra = span('glb', aw && aw.map(x => x[0] + (x[1].startsWith('入围') ? ' · 入围' : ' · 获奖')), '颁奖') + span('clb', pr, '发布会') + span('wlb', ai.map(x => x[1]), '播出');
+      const top = an || pm || al || ev;
+      const xcls = top ? '' : aw ? ' awd-d' : pr ? ' prs-d' : ai.length ? ' air-d' : '';
+      const xtip = [...(aw || []).map(x => x[0] + ' · ' + x[1]), ...(pr || []), ...ai.map(x => x[1])];
       const num = an ? `<span class="ring">${d}</span>` : d;
       const anl = an ? `<span class="alb"><span class="af">${an}</span><span class="as">${an.startsWith('生日') ? '生日' : an.startsWith('电视剧') ? '剧出道' : an.startsWith('个人') ? '个人出道' : '出道'}</span></span>` : '';
       const hp = ` data-day="${key}" role="link" tabindex="0"`;
-      cells += `<div${hp} class="d${PMAP[key] ? ' haspost' : ''}${col > 4 ? ' we' : ''}${today ? ' today' : ''}${major ? ' major' : ''}${an ? ' anniv' : ''}${pm && !an ? ' prem' : ''}${al && !an && !pm ? ' alb-d' : ''}${ev && !an && !pm && !al ? ' ev-d' : ''}${ev && ev[0][2].includes('取消') ? ' ev-x' : ''}"${an ? ` title="${an}"` : pm || al || ev ? ` title="${esc([...(pm || []).map(x => x[0]), ...(al || []), ...(ev || []).map(x => x[2] + (x[3] ? '（待核实：' + x[3] + '）' : ''))].join('、'))}"` : PMAP[key] ? ' title="有动态 · 点击查看这一天"' : ' title="点击查看这一天"'}>${num}${anl}${pml}${all}${evl}${mark}</div>`;
+      cells += `<div${hp} class="d${PMAP[key] ? ' haspost' : ''}${col > 4 ? ' we' : ''}${today ? ' today' : ''}${major ? ' major' : ''}${an ? ' anniv' : ''}${pm && !an ? ' prem' : ''}${al && !an && !pm ? ' alb-d' : ''}${ev && !an && !pm && !al ? ' ev-d' : ''}${ev && ev[0][2].includes('取消') ? ' ev-x' : ''}${xcls}"${an ? ` title="${an}"` : pm || al || ev || xtip.length ? ` title="${esc([...(pm || []).map(x => x[0]), ...(al || []), ...(ev || []).map(x => x[2] + (x[3] ? '（待核实：' + x[3] + '）' : '')), ...xtip].join('、'))}"` : PMAP[key] ? ' title="有动态 · 点击查看这一天"' : ' title="点击查看这一天"'}>${num}${anl}${pml}${all}${evl}${extra}${mark}</div>`;
     }
     const ym = `${y}-${String(m + 1).padStart(2, '0')}`;
     return `<section class="month${isCur ? ' cur' : ''}${single ? ' solo' : ' golink'}" aria-label="${y}年${m + 1}月"${single ? '' : ` data-ym="${ym}" title="点击空白处进入 ${y} 年 ${m + 1} 月"`}>
