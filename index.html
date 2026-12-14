@@ -772,8 +772,8 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
   addEv(['2025-08-30'], 'f', '个人见面会 · 吉隆坡');
   const EVMAP = {};
   EVENTS.forEach(e => (EVMAP[e[0]] = EVMAP[e[0]] || []).push(e));
-  // 纪念日：生日 1.22（1997）、出道日 6.2（2014）、电视剧出道日 10.11（2017）
-  const ANNIV = [[0, 22, 1997, '生日', '岁生日'], [5, 2, 2014, '出道日', '出道 %n 周年'], [9, 11, 2017, '电视剧出道日', '电视剧出道 %n 周年']];
+  // 纪念日：生日 1.22（1997）、出道日 6.2（2014）、电视剧出道日 10.11（2017）、个人出道日 12.5（2019）
+  const ANNIV = [[0, 22, 1997, '生日', '岁生日'], [5, 2, 2014, '出道日', '出道 %n 周年'], [9, 11, 2017, '电视剧出道日', '电视剧出道 %n 周年'], [11, 5, 2019, '个人出道日', '个人出道 %n 周年']];
   function anniv(y, m, d) {
     const a = ANNIV.find(x => x[0] === m && x[1] === d && y >= x[2]);
     if (!a) return '';
@@ -831,7 +831,7 @@ a.ml-d{color:var(--ink);text-decoration:none}a.ml-d:hover b{color:var(--acc)}
       const all = al ? `<span class="blb"><span class="pf">${al.map(esc).join('<br>')}</span><span class="ps">发行</span></span>` : '';
       const pml = pm ? `<span class="plb"><span class="pf">${pm.map(x => esc(x[0])).join('<br>')}</span><span class="ps">${pm[0][1]}</span></span>` : '';
       const num = an ? `<span class="ring">${d}</span>` : d;
-      const anl = an ? `<span class="alb"><span class="af">${an}</span><span class="as">${an.startsWith('生日') ? '生日' : an.startsWith('电视剧') ? '剧出道' : '出道'}</span></span>` : '';
+      const anl = an ? `<span class="alb"><span class="af">${an}</span><span class="as">${an.startsWith('生日') ? '生日' : an.startsWith('电视剧') ? '剧出道' : an.startsWith('个人') ? '个人出道' : '出道'}</span></span>` : '';
       const hp = ` data-day="${key}" role="link" tabindex="0"`;
       cells += `<div${hp} class="d${PMAP[key] ? ' haspost' : ''}${col > 4 ? ' we' : ''}${today ? ' today' : ''}${major ? ' major' : ''}${an ? ' anniv' : ''}${pm && !an ? ' prem' : ''}${al && !an && !pm ? ' alb-d' : ''}${ev && !an && !pm && !al ? ' ev-d' : ''}${ev && ev[0][2].includes('取消') ? ' ev-x' : ''}"${an ? ` title="${an}"` : pm || al || ev ? ` title="${esc([...(pm || []).map(x => x[0]), ...(al || []), ...(ev || []).map(x => x[2] + (x[3] ? '（待核实：' + x[3] + '）' : ''))].join('、'))}"` : PMAP[key] ? ' title="有动态 · 点击查看这一天"' : ' title="点击查看这一天"'}>${num}${anl}${pml}${all}${evl}${mark}</div>`;
     }
